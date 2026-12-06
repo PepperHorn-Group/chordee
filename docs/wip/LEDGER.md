@@ -11,7 +11,7 @@ Next ID: 0008
 
 | K | Title | Status | Waiting on | Owner (provider/model) | Branch | PR | Worktree | T3 task/thread | Spec | Plan | Latest handoff | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 0006 | Reliable Library sharing and forks | dispatched | child node:delegated-task:command%3Amcp%3A3ff37c80-afef-43a7-a8b7-88dfcd51c45c%3Adelegate-task%3Achordee-0006-library-sharing-r1 | Codex | `orch/0006-reliable-library-sharing` | — | T3 worktree | [implementer](t3-thread://v2/d5eb867a-765b-4096-974a-d6cff09b8fe8/thread:delegated-task:command%3Amcp%3A3ff37c80-afef-43a7-a8b7-88dfcd51c45c%3Adelegate-task%3Achordee-0006-library-sharing-r1) | [spec](../specs/0006-reliable-library-sharing.md) | [plan](../plans/0006-reliable-library-sharing.md) | [dispatch](../handoffs/2026-12-06-0006-reliable-library-sharing--lead-to-codex.md) | 2026-12-06 |
+| 0006 | Reliable Library sharing and forks | in-review | review node:delegated-task:command%3Amcp%3A3ff37c80-afef-43a7-a8b7-88dfcd51c45c%3Adelegate-task%3Achordee-0006-review-8c7c8fc | Codex | `orch/0006-reliable-library-sharing` | [#9](https://github.com/pepperhorn/chordee/pull/9) | `/home/shaun/.t3/worktrees/chordee/t3-376c18d2-712a50e608afd116` | [review](t3-thread://v2/d5eb867a-765b-4096-974a-d6cff09b8fe8/thread:delegated-task:command%3Amcp%3A3ff37c80-afef-43a7-a8b7-88dfcd51c45c%3Adelegate-task%3Achordee-0006-review-8c7c8fc) | [spec](../specs/0006-reliable-library-sharing.md) | [plan](../plans/0006-reliable-library-sharing.md) | [return at 8c7c8fc](https://github.com/pepperhorn/chordee/blob/8c7c8fced2ec102b57d8177a673ec8d9824d0d51/docs/handoffs/2026-12-06-0006-reliable-library-sharing--codex-to-lead.md) | 2026-12-06 |
 
 ## Done / closed
 
@@ -40,6 +40,7 @@ Last health scan: never
 
 ## Log
 <!-- One line per status change, newest first: YYYY-MM-DD NNNN old→new — note -->
+- 2026-12-06 0006 dispatched → in-review — linked draft #9 exact head `8c7c8fced2ec102b57d8177a673ec8d9824d0d51`, hosted verify green with 41 local fixture tests. Claude `claude-sonnet-5-5` high review underway. No live Directus/browser evidence.
 - 2026-12-06 0006 dispatched — Codex `gpt-6.2-sol` high started scoped Share/Library and fixture regression implementation.
 - 2026-12-06 0002–0004 merged → closed — fresh Node 22 merged-main install, type check, all 7 docs articles, PWA artifacts and 12 Vitest tests passed at `f7298f4`. No live or browser proof.
 - 2026-12-06 0006 planned → dispatched — pinned ready baseline `f7298f4`, with atomic document-open actions and Vitest present.
