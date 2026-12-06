@@ -5,12 +5,13 @@
 > Waiting on: `child <taskId>` · `review <taskId>` · `ci` · `human: <why>` · `lead: <next action>`. Set it on every status change. A row needs the lead when it starts with `lead`, or when it's empty and Status is dispatched, in-review, changes-requested, ready, or merged. The lead's Stop hook won't let the lead end its turn while any row needs it.
 > Type: normal items have a spec and plan. Quick items have the title prefix `[quick]` (no spec or plan, a short handoff). PRs adopted by `orch-sweep` have the prefix `[pr]`.
 
-Next ID: 0008
+Next ID: 0009
 
 ## Active
 
 | K | Title | Status | Waiting on | Owner (provider/model) | Branch | PR | Worktree | T3 task/thread | Spec | Plan | Latest handoff | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0008 | Publish Chordee workflow setup | in-review | review node:delegated-task:command%3Amcp%3A3ff37c80-afef-43a7-a8b7-88dfcd51c45c%3Adelegate-task%3Achordee-0008-review-5698e61 | Lead | `orch/0008-workflow-setup` | [#10](https://github.com/pepperhorn/chordee/pull/10) | — | [review](t3-thread://v2/d5eb867a-765b-4096-974a-d6cff09b8fe8/thread:delegated-task:command%3Amcp%3A3ff37c80-afef-43a7-a8b7-88dfcd51c45c%3Adelegate-task%3Achordee-0008-review-5698e61) | — | — | — | 2026-12-06 |
 
 ## Done / closed
 
@@ -43,6 +44,7 @@ Last health scan: never
 
 ## Log
 <!-- One line per status change, newest first: YYYY-MM-DD NNNN old→new — note -->
+- 2026-12-06 0008 → in-review — docs-only PR #10 at `5698e61aa4ddcf6ca1c490e90dc508ac4c72be0f` publishes a curated 13-file public setup. Local execution records remain unpushed.
 - 2026-12-06 0006 in-review → closed — exact `8c7c8fc` approved, hosted verify green, and squash `8062515` has the same tree. Post-merge Node 22 install, typecheck, docs/PWA, 41 Vitest tests passed.
 - 2026-12-06 0006 dispatched → in-review — linked draft #9 exact head `8c7c8fced2ec102b57d8177a673ec8d9824d0d51`, hosted verify green with 41 local fixture tests. Claude `claude-sonnet-5-5` high review underway. No live Directus/browser evidence.
 - 2026-12-06 0006 dispatched — Codex `gpt-6.2-sol` high started scoped Share/Library and fixture regression implementation.
