@@ -11,12 +11,12 @@ Next ID: 0009
 
 | K | Title | Status | Waiting on | Owner (provider/model) | Branch | PR | Worktree | T3 task/thread | Spec | Plan | Latest handoff | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 0008 | Publish Chordee workflow setup | in-review | review node:delegated-task:command%3Amcp%3A3ff37c80-afef-43a7-a8b7-88dfcd51c45c%3Adelegate-task%3Achordee-0008-review-5698e61 | Lead | `orch/0008-workflow-setup` | [#10](https://github.com/pepperhorn/chordee/pull/10) | — | [review](t3-thread://v2/d5eb867a-765b-4096-974a-d6cff09b8fe8/thread:delegated-task:command%3Amcp%3A3ff37c80-afef-43a7-a8b7-88dfcd51c45c%3Adelegate-task%3Achordee-0008-review-5698e61) | — | — | — | 2026-12-06 |
 
 ## Done / closed
 
 | K | Title | PR | Merged | Notes |
 |---|---|---|---|---|
+| 0008 | Publish Chordee workflow setup | [#10](https://github.com/pepperhorn/chordee/pull/10) | `14dc23932f43a6e740baf25ea3190bfe1a4b3801` | Exact head `5698e61` approved and hosted verify green. No runtime change. |
 | 0006 | Reliable Library sharing and forks | [#9](https://github.com/pepperhorn/chordee/pull/9) | `8062515415ca1dd8bff797068e5253a2690dad40` | Exact head `8c7c8fc` independently approved and hosted verify green. Clean merged-main build and 41 Vitest tests passed. Live Directus grants/response and browser UX unverified. |
 | 0002 | Consolidate chord entry behavior | [#2](https://github.com/pepperhorn/chordee/pull/2) | `f7298f4acff07fbd587276f8db28d9ace9d8f7dc` | Final head `685bd13` exact-approved and hosted verify green. Fresh merged-main checks passed including 12 tests. |
 | 0003 | Enforce read-only document access | [#3](https://github.com/pepperhorn/chordee/pull/3) | `f7298f4acff07fbd587276f8db28d9ace9d8f7dc` via #2 | Corrected head `79be7f6` approved and green, folded into #2 at `685bd13`. No standalone release. |
@@ -44,6 +44,7 @@ Last health scan: never
 
 ## Log
 <!-- One line per status change, newest first: YYYY-MM-DD NNNN old→new — note -->
+- 2026-12-06 0008 in-review → closed — curated config and docs merge matches the reviewed tree. Lead-private execution history archived locally, not pushed.
 - 2026-12-06 0008 → in-review — docs-only PR #10 at `5698e61aa4ddcf6ca1c490e90dc508ac4c72be0f` publishes a curated 13-file public setup. Local execution records remain unpushed.
 - 2026-12-06 0006 in-review → closed — exact `8c7c8fc` approved, hosted verify green, and squash `8062515` has the same tree. Post-merge Node 22 install, typecheck, docs/PWA, 41 Vitest tests passed.
 - 2026-12-06 0006 dispatched → in-review — linked draft #9 exact head `8c7c8fced2ec102b57d8177a673ec8d9824d0d51`, hosted verify green with 41 local fixture tests. Claude `claude-sonnet-5-5` high review underway. No live Directus/browser evidence.
