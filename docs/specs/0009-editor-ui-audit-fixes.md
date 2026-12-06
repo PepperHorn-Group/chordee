@@ -88,3 +88,13 @@ current chart (JSON) must produce one JSON backup and then open Untitled.
 Keep the document ID a random v4 UUID and preserve the existing API and
 secure-context behavior. Run both branches of the dialog against a populated
 sample rather than a blank starting chart.
+
+### Mobile chord quality after entry
+
+On the phone preview, once a chord is entered, choosing a different quality
+must update that same beat without asking for the root again. In the report
+the chord is Dbmaj7b9. Tapping m7 should produce Dbm7b9, keeping the root,
+flat, extension, and any bass in the selected slot. Changing quality must
+be one undoable edit. Tapping the active quality must not add an undo entry.
+An empty or inherited slot still requires a root before its first chord is
+written. Keep the current new-root entry behavior and read-only rules.

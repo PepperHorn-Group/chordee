@@ -36,3 +36,14 @@ secure-context-only UUID API. Use the browser's secure random bytes if the
 native UUID function is unavailable. Keep cloud and Library flows unchanged.
 Prove the missing-native-API path explicitly without removing or replacing
 the browser's secure randomness.
+
+### Pre-merge mobile quality correction
+
+PR #11 at `4f027e3773532f7b9ca78ccb23cb2b0e90ee2c66` is held for the user
+report. Own only `src/components/chord-chart/TouchControls.tsx` and a focused
+case in `scripts/check-editor-browser.mjs`, plus the task handoffs. At mobile
+size, enter Dbmaj7b9, tap m7 without touching the root, expect Dbm7b9, then
+Undo and check Dbmaj7b9. Assert button enabled state on an existing chord,
+disabled state without a chosen root on an otherwise empty slot, and active
+quality state after the edit. Preserve the round 2 checks and push only to
+the existing draft branch for fresh exact-head review.
