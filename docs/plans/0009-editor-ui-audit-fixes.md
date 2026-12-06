@@ -16,7 +16,9 @@ Spec: [Editor UI audit fixes](../specs/0009-editor-ui-audit-fixes.md)
 - **Owns:** `src/components/chord-chart/{ChartSVG,ChartContainer,PropertiesPanel,Toolbar,MobileBar}.tsx`, `src/components/export/PdfExportDialog.tsx`, `src/lib/pdfExport.ts`, `src/styles/globals.css`, `astro.config.mjs`, `scripts/check-pwa.mjs`, and adjacent focused tests or a new `scripts/check-editor-browser.mjs` and its runner instructions. Request additional paths only if needed.
 - **Acceptance:** the round 2 spec. Keep accessible bar editing semantics
   outside the chart's image semantics. Preserve the score's notation and
-  support all existing open and edit transitions.
+  support all existing open and edit transitions. The round also owns a
+  focused Tab handling change in `src/lib/useKeyboardNavigation.ts` so chart
+  navigation does not trap focus or intercept tabbing between controls.
 - **Proof:** run the normal verify block, then browser checks against a local
   production build with an installed worker and isolated storage. For offline
   PDF, show that the required font bytes come from cache and compare the
