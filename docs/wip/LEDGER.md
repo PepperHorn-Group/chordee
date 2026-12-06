@@ -11,7 +11,7 @@ Next ID: 0010
 
 | K | Title | Status | Waiting on | Owner (provider/model) | Branch | PR | Worktree | T3 task/thread | Spec | Plan | Latest handoff | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 0009 | Editor UI audit fixes | dispatched | child node:delegated-task:command%3Amcp%3A22e1a140-a258-4c2d-8175-2f0417a90e05%3Adelegate-task%3Achordee-0009-impl-r1 | codex/gpt-6.2-sol | `orch/0009-editor-ui-audit-fixes` | — | T3 | thread:delegated-task:command%3Amcp%3A22e1a140-a258-4c2d-8175-2f0417a90e05%3Adelegate-task%3Achordee-0009-impl-r1 | [spec](../specs/0009-editor-ui-audit-fixes.md) | [plan](../plans/0009-editor-ui-audit-fixes.md) | [dispatch](../handoffs/2026-12-06-0009-editor-ui-audit-fixes--lead-to-codex.md) | 2026-12-06 |
+| 0009 | Editor UI audit fixes | in-review | review node:delegated-task:command%3Amcp%3A22e1a140-a258-4c2d-8175-2f0417a90e05%3Adelegate-task%3Achordee-0009-review-241db14 | codex/gpt-6.2-sol | `orch/0009-editor-ui-audit-fixes` | [#11](https://github.com/pepperhorn/chordee/pull/11) | `t3-4a677405-735761e0beae6184` | thread:delegated-task:command%3Amcp%3A22e1a140-a258-4c2d-8175-2f0417a90e05%3Adelegate-task%3Achordee-0009-impl-r1 | [spec](../specs/0009-editor-ui-audit-fixes.md) | [plan](../plans/0009-editor-ui-audit-fixes.md) | [return at head](https://github.com/pepperhorn/chordee/blob/241db140637c7b3f61d075591e763f126052e4f9/docs/handoffs/2026-12-06-0009-editor-ui-audit-fixes--codex-to-lead.md) | 2026-12-06 |
 
 ## Done / closed
 
@@ -43,6 +43,8 @@ Next ID: 0010
 Last health scan: never
 
 ## Log
+
+- 2026-12-06 0009 in-review — PR #11 head `241db14` green on GitHub. Claude Sonnet 5.5 independent review dispatched. Lead runs the same-scope UI retest on this head.
 
 - 2026-12-06 0009 retest target — operator requests at least 16/20 using the same Impeccable rubric and sampled editor workflows.
 
