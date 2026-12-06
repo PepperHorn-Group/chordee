@@ -11,7 +11,6 @@ Next ID: 0008
 
 | K | Title | Status | Waiting on | Owner (provider/model) | Branch | PR | Worktree | T3 task/thread | Spec | Plan | Latest handoff | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 0001 | [pr] Fix Astro 6 documentation routes | merged | lead: verify merged main | Codex via pepperhorn | `codex/astro6-docs` | [#1](https://github.com/pepperhorn/chordee/pull/1) | `/home/shaun/.t3/worktrees/chordee/t3-3c1867d9-80e53c7ef3eb21ca` | [review](t3-thread://v2/d5eb867a-765b-4096-974a-d6cff09b8fe8/thread:delegated-task:command%3Amcp%3A3ff37c80-afef-43a7-a8b7-88dfcd51c45c%3Adelegate-task%3Achordee-0001-review-6a1ec56) | [spec](../specs/0001-docs-and-ci.md) | [plan](../plans/0001-docs-and-ci.md) | [return at 6a1ec56](https://github.com/pepperhorn/chordee/blob/6a1ec5615491fbe2bd6d90d6da7a9597fb4ed0a8/docs/handoffs/2026-12-06-0001-docs-and-ci--codex-to-lead.md) | 2026-12-06 |
 | 0002 | [pr] Consolidate chord entry behavior | ready | dependency 0007 | Codex via pepperhorn | `codex/chord-entry-consolidation` | [#2](https://github.com/pepperhorn/chordee/pull/2) | T3 review worktree | [review thread](t3-thread://v2/d5eb867a-765b-4096-974a-d6cff09b8fe8/thread:delegated-task:command%3Amcp%3A3ff37c80-afef-43a7-a8b7-88dfcd51c45c%3Adelegate-task%3Achordee-pr2-review-29a3f08) | — | — | — | 2026-12-06 |
 | 0003 | [pr] Enforce read-only document access | changes-requested | dependency 0007 | Codex via pepperhorn | `codex/read-only-store-enforcement` | [#3](https://github.com/pepperhorn/chordee/pull/3) | T3 review worktree | [review thread](t3-thread://v2/d5eb867a-765b-4096-974a-d6cff09b8fe8/thread:delegated-task:command%3Amcp%3A3ff37c80-afef-43a7-a8b7-88dfcd51c45c%3Adelegate-task%3Achordee-pr3-review-1b8b41f) | — | — | — | 2026-12-06 |
 | 0004 | [pr] Make document transitions explicit | ready | dependency 0007 | Codex via pepperhorn | `codex/document-transitions` | [#4](https://github.com/pepperhorn/chordee/pull/4) | T3 review worktree | [review thread](t3-thread://v2/d5eb867a-765b-4096-974a-d6cff09b8fe8/thread:delegated-task:command%3Amcp%3A3ff37c80-afef-43a7-a8b7-88dfcd51c45c%3Adelegate-task%3Achordee-pr4-review-fbb34c9) | — | — | — | 2026-12-06 |
@@ -23,6 +22,7 @@ Next ID: 0008
 
 | K | Title | PR | Merged | Notes |
 |---|---|---|---|---|
+| 0001 | Astro docs and PR verification | [#1](https://github.com/pepperhorn/chordee/pull/1) | `d0d8116a2f09e84c562a287a0cb15ed801adef47` | Reviewed head `6a1ec56` and hosted verify green. Fresh Node 22 install, check and all seven docs article links passed on merged main. No package test script on this head. |
 
 ## Suggestions
 
@@ -40,6 +40,7 @@ Last health scan: never
 
 ## Log
 <!-- One line per status change, newest first: YYYY-MM-DD NNNN old→new — note -->
+- 2026-12-06 0001 merged → closed — Node 22 clean archive of `d0d8116` passed type checking, 9-page build and route guard for all 7 articles. The optional npm test command did not run tests because no test script exists at this head.
 - 2026-12-06 0001 in-review → merged — exact head `6a1ec56` approved and hosted `verify` passed; squash on main `d0d8116a2f09e84c562a287a0cb15ed801adef47`. Fresh merged-main verification in progress.
 - 2026-12-06 0005 in-review → ready — exact head `e829744` approved. Review found live PWA registration can route uncached trailing-slash docs paths to editor. Keep PR #7 off main until 0007 includes the docs fallback fix and the combined head passes review and CI.
 - 2026-12-06 0007 dispatched — Codex `gpt-6.2-sol` high started the Astro 7 upgrade and docs fallback preservation. Merge this layer into #7, then land the verified combined PR on main.
