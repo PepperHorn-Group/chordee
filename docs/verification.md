@@ -7,9 +7,9 @@ npm ci
 npm run check
 npm run check:docs
 node scripts/check-pwa.mjs
-npm run test --if-present
+npm test
 ```
 
-`check:docs` builds the editor and checks every docs article and index link. The PWA check verifies the generated manifest, single root service worker registration, chart fallback, and docs route exclusions. Run the tests whenever a package test script is present.
+`check:docs` builds the editor and checks every docs article and index link. The PWA check verifies the generated manifest, single root service worker registration, chart fallback, and docs route exclusions. Run the Vitest suite as a separate check.
 
-The old Astro 6 workflow required `--legacy-peer-deps`; don't carry that flag forward. [PR #7](https://github.com/pepperhorn/chordee/pull/7) and [PR #8](https://github.com/pepperhorn/chordee/pull/8) restored plain lockfile installs. Fresh merged-main verification at `bd7c6bd` passed the commands above. The optional test command had no package test script at that head. No credentials are needed for local verification. Artifact checks don't establish browser install behavior or live deployment behavior.
+The old Astro 6 workflow required `--legacy-peer-deps`; don't carry that flag forward. [PR #7](https://github.com/pepperhorn/chordee/pull/7) and [PR #8](https://github.com/pepperhorn/chordee/pull/8) restored plain lockfile installs. Fresh merged-main verification at `bd7c6bd` passed the commands above. The optional test command had no package test script at that head. The subsequent document stack landed at `f7298f4` with 12 Vitest tests, and the full check set passed on a clean archive of that commit. No credentials are needed for local verification. Artifact checks don't establish browser install behavior or live deployment behavior.
