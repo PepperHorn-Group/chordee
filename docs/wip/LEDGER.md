@@ -5,18 +5,19 @@
 > Waiting on: `child <taskId>` · `review <taskId>` · `ci` · `human: <why>` · `lead: <next action>`. Set it on every status change. A row needs the lead when it starts with `lead`, or when it's empty and Status is dispatched, in-review, changes-requested, ready, or merged. The lead's Stop hook won't let the lead end its turn while any row needs it.
 > Type: normal items have a spec and plan. Quick items have the title prefix `[quick]` (no spec or plan, a short handoff). PRs adopted by `orch-sweep` have the prefix `[pr]`.
 
-Next ID: 0007
+Next ID: 0008
 
 ## Active
 
 | K | Title | Status | Waiting on | Owner (provider/model) | Branch | PR | Worktree | T3 task/thread | Spec | Plan | Latest handoff | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 0001 | [pr] Fix Astro 6 documentation routes | dispatched | child node:delegated-task:command%3Amcp%3A3ff37c80-afef-43a7-a8b7-88dfcd51c45c%3Adelegate-task%3Achordee-0001-impl-ci-r2 | Codex via pepperhorn | `codex/astro6-docs` | [#1](https://github.com/pepperhorn/chordee/pull/1) | T3 review worktree | [implementer](t3-thread://v2/d5eb867a-765b-4096-974a-d6cff09b8fe8/thread:delegated-task:command%3Amcp%3A3ff37c80-afef-43a7-a8b7-88dfcd51c45c%3Adelegate-task%3Achordee-0001-impl-ci-r2) | [spec](../specs/0001-docs-and-ci.md) | [plan](../plans/0001-docs-and-ci.md) | [dispatch](../handoffs/2026-12-06-0001-docs-and-ci--lead-to-codex.md) | 2026-12-06 |
+| 0001 | [pr] Fix Astro 6 documentation routes | in-review | review node:delegated-task:command%3Amcp%3A3ff37c80-afef-43a7-a8b7-88dfcd51c45c%3Adelegate-task%3Achordee-0001-review-6a1ec56 | Codex via pepperhorn | `codex/astro6-docs` | [#1](https://github.com/pepperhorn/chordee/pull/1) | `/home/shaun/.t3/worktrees/chordee/t3-3c1867d9-80e53c7ef3eb21ca` | [review](t3-thread://v2/d5eb867a-765b-4096-974a-d6cff09b8fe8/thread:delegated-task:command%3Amcp%3A3ff37c80-afef-43a7-a8b7-88dfcd51c45c%3Adelegate-task%3Achordee-0001-review-6a1ec56) | [spec](../specs/0001-docs-and-ci.md) | [plan](../plans/0001-docs-and-ci.md) | [return at 6a1ec56](https://github.com/pepperhorn/chordee/blob/6a1ec5615491fbe2bd6d90d6da7a9597fb4ed0a8/docs/handoffs/2026-12-06-0001-docs-and-ci--codex-to-lead.md) | 2026-12-06 |
 | 0002 | [pr] Consolidate chord entry behavior | ready | dependency 0001 | Codex via pepperhorn | `codex/chord-entry-consolidation` | [#2](https://github.com/pepperhorn/chordee/pull/2) | T3 review worktree | [review thread](t3-thread://v2/d5eb867a-765b-4096-974a-d6cff09b8fe8/thread:delegated-task:command%3Amcp%3A3ff37c80-afef-43a7-a8b7-88dfcd51c45c%3Adelegate-task%3Achordee-pr2-review-29a3f08) | — | — | — | 2026-12-06 |
 | 0003 | [pr] Enforce read-only document access | changes-requested | dependency 0001 | Codex via pepperhorn | `codex/read-only-store-enforcement` | [#3](https://github.com/pepperhorn/chordee/pull/3) | T3 review worktree | [review thread](t3-thread://v2/d5eb867a-765b-4096-974a-d6cff09b8fe8/thread:delegated-task:command%3Amcp%3A3ff37c80-afef-43a7-a8b7-88dfcd51c45c%3Adelegate-task%3Achordee-pr3-review-1b8b41f) | — | — | — | 2026-12-06 |
 | 0004 | [pr] Make document transitions explicit | ready | dependency 0001 | Codex via pepperhorn | `codex/document-transitions` | [#4](https://github.com/pepperhorn/chordee/pull/4) | T3 review worktree | [review thread](t3-thread://v2/d5eb867a-765b-4096-974a-d6cff09b8fe8/thread:delegated-task:command%3Amcp%3A3ff37c80-afef-43a7-a8b7-88dfcd51c45c%3Adelegate-task%3Achordee-pr4-review-fbb34c9) | — | — | — | 2026-12-06 |
 | 0005 | Wire up the Chordee PWA | in-review | review node:delegated-task:command%3Amcp%3A3ff37c80-afef-43a7-a8b7-88dfcd51c45c%3Adelegate-task%3Achordee-0005-review-e829744 | Codex | `orch/0005-pwa-wiring` | [#7](https://github.com/pepperhorn/chordee/pull/7) | `/home/shaun/.t3/worktrees/chordee/t3-cb05e725-cb301cd14fe2e29b` | [review](t3-thread://v2/d5eb867a-765b-4096-974a-d6cff09b8fe8/thread:delegated-task:command%3Amcp%3A3ff37c80-afef-43a7-a8b7-88dfcd51c45c%3Adelegate-task%3Achordee-0005-review-e829744) | [spec](../specs/0005-pwa-wiring.md) | [plan](../plans/0005-pwa-wiring.md) | [return at e829744](https://github.com/pepperhorn/chordee/blob/e8297448a15f1385e730575cdc88fc58cdf4f558/docs/handoffs/2026-12-06-0005-pwa-wiring--codex-to-lead.md) | 2026-12-06 |
 | 0006 | Reliable Library sharing and forks | planned | dependency 0004 | Codex | — | — | — | — | [spec](../specs/0006-reliable-library-sharing.md) | [plan](../plans/0006-reliable-library-sharing.md) | — | 2026-12-06 |
+| 0007 | Upgrade Chordee to Astro 7.4.14 | dispatched | lead: delegate | Codex | `orch/0007-astro-7-upgrade` | — | T3 worktree | — | [spec](../specs/0007-astro-7-upgrade.md) | [plan](../plans/0007-astro-7-upgrade.md) | [dispatch](../handoffs/2026-12-06-0007-astro-7-upgrade--lead-to-codex.md) | 2026-12-06 |
 
 ## Done / closed
 
@@ -39,6 +40,8 @@ Last health scan: never
 
 ## Log
 <!-- One line per status change, newest first: YYYY-MM-DD NNNN old→new — note -->
+- 2026-12-06 0007 proposed → dispatched — user requested latest Astro, npm stable 7.4.14. Build on pinned docs and PWA integration, merge after both prerequisite PRs and green review.
+- 2026-12-06 0001 dispatched → in-review — linked updated draft #1 at `6a1ec5615491fbe2bd6d90d6da7a9597fb4ed0a8` with passing hosted verify; Claude `claude-sonnet-5-5` high re-review.
 - 2026-12-06 0005 dispatched → in-review — linked draft PR #7 at `e8297448a15f1385e730575cdc88fc58cdf4f558`; handoff confirms Node 22 artifact checks, with browser/device proof not run. Claude `claude-sonnet-5-5` high exact-head review. No hosted checks on this head.
 - 2026-12-06 0006 proposed → planned — owned share verification, revocation, exact-source forks and public name privacy. Waits for the document-transition stack and Vitest.
 - 2026-12-06 0005 dispatched — Codex `gpt-6.2-sol` high accepted the PWA work.
