@@ -1,15 +1,15 @@
 # Local verification
 
-Use Node 22 (at least 22.12), matching the Docker build.
+Use Node 22.23.5, matching CI and Docker. Astro 7.4.14 requires at least 22.23.4.
 
 ```sh
-npm ci --legacy-peer-deps
-npm run build
-npm exec -- astro check
+npm ci
+npm run check
+npm run check:docs
+node scripts/check-pwa.mjs
+npm run test --if-present
 ```
 
-The install flag matches the existing Dockerfile. A clean install without it fails because the locked Astro PWA integration does not declare support for Astro 6.
+`check:docs` builds the editor and checks every docs article and index link. The PWA check verifies the generated manifest, single root service worker registration, chart fallback, and docs route exclusions. Run the tests whenever a package test script is present.
 
-At the original baseline commit `0738c9b`, the static build passes. It warns that the docs collection is empty and emits only the docs index, with no article routes. The Astro check fails on the legacy collection entry render call. That baseline predates the docs fix.
-
-After [PR #1](https://github.com/pepperhorn/chordee/pull/1), on main at `d0d8116`, the PR workflow runs the Node 22 install, `npm run check`, `npm run check:docs` (which builds the app), and `npm run test --if-present`. An isolated post-merge build verified all seven docs article routes. No test script exists on this head. The static build does not verify browser behavior, Directus permissions, or deployed behavior. No credentials are needed for this local verification path.
+The old Astro 6 workflow required `--legacy-peer-deps`; don't carry that flag forward. [PR #7](https://github.com/pepperhorn/chordee/pull/7) and [PR #8](https://github.com/pepperhorn/chordee/pull/8) restored plain lockfile installs. Fresh merged-main verification at `bd7c6bd` passed the commands above. The optional test command had no package test script at that head. No credentials are needed for local verification. Artifact checks don't establish browser install behavior or live deployment behavior.
