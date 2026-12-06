@@ -42,3 +42,14 @@ At main `8407a25`, toolbar content measured 1,406px and clipped Sign in at
 bar controls extended to x=401. New Chart returned focus to BODY and ignored
 dark mode. The white-on-red active state was 4.29:1. The initial editor chunk
 was 969,504 minified bytes and 350,123 encoded bytes. GBrain: `projects/chordee`.
+
+## Retest target
+
+The operator requested at least 80%. Re-score the same five dimensions at
+0–4 points each: accessibility, performance, theming, responsive design, and
+implementation integrity. The target is at least 16/20 on the exact candidate,
+up from 11/20. Use the same [Impeccable audit rubric](https://github.com/pbakaus/impeccable/blob/main/.agent/skills/impeccable/reference/audit.md),
+source scan, populated chart, and viewport sizes. Record a reason for each
+score and any residual limits. A clean source scan does not establish a
+passing browser score. Continue fixing observed regressions until the target
+is met. This is a scored review of the sampled editor, not full conformance.

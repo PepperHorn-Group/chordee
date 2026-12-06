@@ -44,6 +44,8 @@ Last health scan: never
 
 ## Log
 
+- 2026-12-06 0009 retest target — operator requests at least 16/20 using the same Impeccable rubric and sampled editor workflows.
+
 - 2026-12-06 0009 scope clarified — exclude optional PDF JavaScript from the first worker install without changing editor or docs routing.
 
 - 2026-12-06 0009 dispatched — editor audit remediation on Codex gpt-6.2-sol, with a local browser retest on the exact PR head. Planning and ledger commits stay local pending release approval because main may trigger the Coolify webhook.
