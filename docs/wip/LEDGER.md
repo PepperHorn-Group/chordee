@@ -1,0 +1,49 @@
+# WIP Ledger
+
+> Single writer: the **lead**, on the main branch only. Implementers report status through their return handoff.
+> Status: proposed · specced · planned · dispatched · in-review · changes-requested · ready · merged · closed · blocked · parked
+> Waiting on: `child <taskId>` · `review <taskId>` · `ci` · `human: <why>` · `lead: <next action>`. Set it on every status change. A row needs the lead when it starts with `lead`, or when it's empty and Status is dispatched, in-review, changes-requested, ready, or merged. The lead's Stop hook won't let the lead end its turn while any row needs it.
+> Type: normal items have a spec and plan. Quick items have the title prefix `[quick]` (no spec or plan, a short handoff). PRs adopted by `orch-sweep` have the prefix `[pr]`.
+
+Next ID: 0006
+
+## Active
+
+| K | Title | Status | Waiting on | Owner (provider/model) | Branch | PR | Worktree | T3 task/thread | Spec | Plan | Latest handoff | Updated |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0001 | [pr] Fix Astro 6 documentation routes | dispatched | lead: delegate | Codex via pepperhorn | `codex/astro6-docs` | [#1](https://github.com/pepperhorn/chordee/pull/1) | T3 review worktree | [review thread](t3-thread://v2/d5eb867a-765b-4096-974a-d6cff09b8fe8/thread:delegated-task:command%3Amcp%3A3ff37c80-afef-43a7-a8b7-88dfcd51c45c%3Adelegate-task%3Achordee-pr1-review-1ba0a47) | [spec](../specs/0001-docs-and-ci.md) | [plan](../plans/0001-docs-and-ci.md) | [dispatch](../handoffs/2026-12-06-0001-docs-and-ci--lead-to-codex.md) | 2026-12-06 |
+| 0002 | [pr] Consolidate chord entry behavior | ready | dependency 0001 | Codex via pepperhorn | `codex/chord-entry-consolidation` | [#2](https://github.com/pepperhorn/chordee/pull/2) | T3 review worktree | [review thread](t3-thread://v2/d5eb867a-765b-4096-974a-d6cff09b8fe8/thread:delegated-task:command%3Amcp%3A3ff37c80-afef-43a7-a8b7-88dfcd51c45c%3Adelegate-task%3Achordee-pr2-review-29a3f08) | — | — | — | 2026-12-06 |
+| 0003 | [pr] Enforce read-only document access | changes-requested | dependency 0001 | Codex via pepperhorn | `codex/read-only-store-enforcement` | [#3](https://github.com/pepperhorn/chordee/pull/3) | T3 review worktree | [review thread](t3-thread://v2/d5eb867a-765b-4096-974a-d6cff09b8fe8/thread:delegated-task:command%3Amcp%3A3ff37c80-afef-43a7-a8b7-88dfcd51c45c%3Adelegate-task%3Achordee-pr3-review-1b8b41f) | — | — | — | 2026-12-06 |
+| 0004 | [pr] Make document transitions explicit | ready | dependency 0001 | Codex via pepperhorn | `codex/document-transitions` | [#4](https://github.com/pepperhorn/chordee/pull/4) | T3 review worktree | [review thread](t3-thread://v2/d5eb867a-765b-4096-974a-d6cff09b8fe8/thread:delegated-task:command%3Amcp%3A3ff37c80-afef-43a7-a8b7-88dfcd51c45c%3Adelegate-task%3Achordee-pr4-review-fbb34c9) | — | — | — | 2026-12-06 |
+| 0005 | Wire up the Chordee PWA | dispatched | lead: delegate | Codex | `orch/0005-pwa-wiring` | — | T3 worktree | — | [spec](../specs/0005-pwa-wiring.md) | [plan](../plans/0005-pwa-wiring.md) | [dispatch](../handoffs/2026-12-06-0005-pwa-wiring--lead-to-codex.md) | 2026-12-06 |
+
+## Done / closed
+
+| K | Title | PR | Merged | Notes |
+|---|---|---|---|---|
+
+## Suggestions
+
+> Lead-curated ideas: next steps, improvements, code efficiencies, stack changes, risks. Each needs evidence (file:line, a measurement, or a link). Status: `new` · `accepted → NNNN` · `declined: <why>` · `done`. Keep declined rows so they aren't suggested again. A PR mentioned here isn't tracked: only the PR column of Active or Done rows counts.
+
+| S | Kind | Suggestion | Evidence | Effort (S/M/L) | Value | Source | Status |
+|---|---|---|---|---|---|---|---|
+| S01 | Workflow | Make a clean Node 22 install, type check, test, and build the PR baseline. Migrate the docs collection or remove the unused public routes. | `package.json:8`, `Dockerfile:5`, `src/content.config.ts:3`, `src/pages/docs/[slug].astro:15`, [verification baseline](../verification.md) | M | Checks catch failures a successful deploy build does not | Repo review at 0738c9b | accepted → 0001 |
+| S02 | Correctness | Make owned share creation confirm visibility and give Library users an actual revoke action. Add failure-path fixtures. | `src/lib/cloudShare.ts:66`, `src/lib/cloudShare.ts:154`, `src/components/share/ShareDialog.tsx:155`, `src/lib/library/userLibraryPlugin.ts:53` | M | Reliable link creation and revocation | Repo review at 0738c9b | new |
+| S03 | Correctness | Fork only the payload fetched for the selected Community chart. Do not use the current editor chart as a fallback. | `src/components/library/Library.tsx:228`, `src/lib/library/publicLibraryPlugin.ts:109` | S | Avoid saving the wrong chart | Repo review at 0738c9b | new |
+| S04 | Correctness | Wire up and test the generated PWA manifest and service worker, or remove the unused integration if installability is not needed. | `src/layouts/Layout.astro:12`, `astro.config.mjs:9` | M | Make installability intentional and testable | Repo review at 0738c9b | accepted → 0005 |
+| S05 | Privacy | Replace Community author email with a public display label and distinguish a failed catalogue request from an empty catalogue. | `src/lib/library/publicLibraryPlugin.ts:18`, `src/lib/library/publicLibraryPlugin.ts:40` | S/M | Avoid exposing account email or masking permission failures | Repo review at 0738c9b | new |
+
+Last health scan: never
+
+## Log
+<!-- One line per status change, newest first: YYYY-MM-DD NNNN old→new — note -->
+- 2026-12-06 0005 proposed → dispatched — PWA artifact wiring, disjoint from the open stack; merge after CI exists.
+- 2026-12-06 0004 in-review → ready — exact head `fbb34c9` approved; atomic new-document transition resolves the intermediate #3 blocker. Re-review after stack integration.
+- 2026-12-06 0003 in-review → changes-requested — exact head `1b8b41f` would leave New Score read-only after viewing a share. Keep out of main as a standalone change. Integrate #4 and verify together after 0001.
+- 2026-12-06 0002 in-review → ready — exact head `29a3f08` approved; update and re-review after 0001 before landing the stack. Properties Panel Nashville display is a follow-up.
+- 2026-12-06 0001 in-review → dispatched — exact head `1ba0a47` approved; user requested green merges, so add a docs completeness check and PR CI to this branch before merge.
+- 2026-12-06 0004 adopted → in-review — draft PR #4 at `fbb34c9ff568e4820917ae092aad3177d0802610` against `codex/read-only-store-enforcement`; Claude `claude-sonnet-5-5` high, private exact-head review.
+- 2026-12-06 0003 adopted → in-review — draft PR #3 at `1b8b41f5be0822050e4ab93141a52c1c997ba85f` against `codex/chord-entry-consolidation`; Claude `claude-sonnet-5-5` high, private exact-head review.
+- 2026-12-06 0002 adopted → in-review — draft PR #2 at `29a3f0831600c82eaf2eccbdc6251e570055c614` against `main`; Claude `claude-sonnet-5-5` high, private exact-head review.
+- 2026-12-06 0001 adopted → in-review — draft PR #1 at `1ba0a470b09e02fb07eff2e2d0ba15150a807598` against `main`; Claude `claude-sonnet-5-5` high, private exact-head review.
