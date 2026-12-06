@@ -11,7 +11,7 @@ Next ID: 0010
 
 | K | Title | Status | Waiting on | Owner (provider/model) | Branch | PR | Worktree | T3 task/thread | Spec | Plan | Latest handoff | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 0009 | Editor UI audit fixes | parked | human: feature draft retained by request; review final head before any authorized landing | codex/gpt-6.2-sol | `orch/0009-editor-ui-audit-fixes` | [#11](https://github.com/pepperhorn/chordee/pull/11) | `t3-4a677405-735761e0beae6184` | thread:delegated-task:command%3Amcp%3A22e1a140-a258-4c2d-8175-2f0417a90e05%3Adelegate-task%3Achordee-0009-impl-r1 | [spec](../specs/0009-editor-ui-audit-fixes.md) | [plan](../plans/0009-editor-ui-audit-fixes.md) | [retest closeout](../handoffs/2026-12-06-0009-editor-audit-retest--lead-to-future.md) | 2026-12-06 |
+| 0009 | Editor UI audit fixes | dispatched | lead: delegate round 2 | codex/gpt-6.2-sol | `orch/0009-editor-ui-audit-fixes` | [#11](https://github.com/pepperhorn/chordee/pull/11) | `t3-4a677405-735761e0beae6184` | thread:delegated-task:command%3Amcp%3A22e1a140-a258-4c2d-8175-2f0417a90e05%3Adelegate-task%3Achordee-0009-impl-r1 | [spec](../specs/0009-editor-ui-audit-fixes.md) | [plan](../plans/0009-editor-ui-audit-fixes.md) | [95% dispatch](../handoffs/2026-12-07-0009-editor-audit-95--lead-to-codex.md) | 2026-12-07 |
 
 ## Done / closed
 
@@ -43,6 +43,8 @@ Next ID: 0010
 Last health scan: never
 
 ## Log
+
+- 2026-12-07 0009 reopened — operator approved the 19/20 pass on draft #11, with no merge or deployment.
 
 - 2026-12-06 0009 parked — final head `969c3b3` met the 17/20 target and passed the short-phone regression, original four viewports, and green CI. User requested the feature PR without deployment.
 

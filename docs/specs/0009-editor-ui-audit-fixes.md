@@ -53,3 +53,27 @@ source scan, populated chart, and viewport sizes. Record a reason for each
 score and any residual limits. A clean source scan does not establish a
 passing browser score. Continue fixing observed regressions until the target
 is met. This is a scored review of the sampled editor, not full conformance.
+
+## Round 2 · 95% target
+
+The operator authorized a second pass on draft PR #11. The current score is
+17/20. Aim for at least 19/20 with the same rubric and populated sample.
+Preserve the performance, theming and responsive gains while improving
+accessibility and implementation integrity.
+
+- Finish accessible names for the remaining editor property fields. Add and
+  Remove Bar must be reachable by Tab, announced with the affected section,
+  operable with Enter and Space, and large enough for touch without covering
+  chart interaction. Keep the non-editor export and read-only views free of
+  editable bar controls. Closing PDF returns focus to its desktop opener or
+  the visible mobile menu trigger without moving focus to a hidden button.
+- Keep PDF code and extra fonts out of service-worker installation. After one
+  successful online export, prove that a fresh offline reload of the populated
+  chart can export a PDF with the expected notation appearance. A first-time
+  offline attempt must fail clearly, preserve edits and support retry.
+- Add a repeatable browser check for bar controls, property labels, PDF focus
+  and the online-to-offline export workflow. Use local fixtures, not a real
+  account. Run the existing type, docs, PWA and unit checks as well as the
+  existing viewport replay. Preserve the earlier measured cold-load gains.
+- Keep the existing draft PR. No main push, merge, deployment, live account
+  write, or package or workflow upgrade.
