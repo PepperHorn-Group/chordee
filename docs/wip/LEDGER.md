@@ -11,7 +11,7 @@ Next ID: 0010
 
 | K | Title | Status | Waiting on | Owner (provider/model) | Branch | PR | Worktree | T3 task/thread | Spec | Plan | Latest handoff | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 0009 | Editor UI audit fixes | dispatched | child node:delegated-task:command%3Amcp%3Afb3e3967-fe9c-41d6-b1da-ad8ab79a9c1c%3Adelegate-task%3Achordee-0009-95-impl-r1 | codex/gpt-6.2-sol | `orch/0009-editor-ui-audit-fixes` | [#11](https://github.com/pepperhorn/chordee/pull/11) | T3 round 2 | thread:delegated-task:command%3Amcp%3Afb3e3967-fe9c-41d6-b1da-ad8ab79a9c1c%3Adelegate-task%3Achordee-0009-95-impl-r1 | [spec](../specs/0009-editor-ui-audit-fixes.md) | [plan](../plans/0009-editor-ui-audit-fixes.md) | [95% dispatch](../handoffs/2026-12-07-0009-editor-audit-95--lead-to-codex.md) | 2026-12-07 |
+| 0009 | Editor UI audit fixes | in-review | review node:delegated-task:command%3Amcp%3A614f91b8-cfd3-418a-9dc0-823de407b1a0%3Adelegate-task%3Achordee-0009-95-review-6c47b1e | codex/gpt-6.2-sol | `orch/0009-editor-ui-audit-fixes` | [#11](https://github.com/pepperhorn/chordee/pull/11) | `t3-0f7af983-fdfb6458e8fe8c92` | thread:delegated-task:command%3Amcp%3Afb3e3967-fe9c-41d6-b1da-ad8ab79a9c1c%3Adelegate-task%3Achordee-0009-95-impl-r1 | [spec](../specs/0009-editor-ui-audit-fixes.md) | [plan](../plans/0009-editor-ui-audit-fixes.md) | [round 2 return](https://github.com/pepperhorn/chordee/blob/6c47b1ecbe994d6e1e6a8d3dee95d7678a9c35a5/docs/handoffs/2026-12-07-0009-editor-audit-95--codex-to-lead.md) | 2026-12-07 |
 
 ## Done / closed
 
@@ -43,6 +43,8 @@ Next ID: 0010
 Last health scan: never
 
 ## Log
+
+- 2026-12-07 0009 in-review — round 2 head `6c47b1e` passed hosted verify. Claude Sonnet 5.5 independent review dispatched. Lead retests the exact build and refreshes the tailnet dev preview.
 
 - 2026-12-07 0009 scope clarified — fix and test New Chart on the user’s non-secure Tailscale HTTP preview.
 
