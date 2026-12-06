@@ -27,3 +27,12 @@ Spec: [Editor UI audit fixes](../specs/0009-editor-ui-audit-fixes.md)
   manifest, lockfile, or CI. Record exact-head evidence and test commands.
 - **Landing:** push as a fast-forward to the existing feature branch only.
   The local lead records remain off remote main.
+
+### Round 2 scope clarification · HTTP New Chart
+
+Also owns `src/lib/utils.ts` and `src/lib/utils.test.ts`, plus the existing
+round 2 browser proof, to remove New Chart's hard dependency on the
+secure-context-only UUID API. Use the browser's secure random bytes if the
+native UUID function is unavailable. Keep cloud and Library flows unchanged.
+Prove the missing-native-API path explicitly without removing or replacing
+the browser's secure randomness.

@@ -44,6 +44,8 @@ Last health scan: never
 
 ## Log
 
+- 2026-12-07 0009 scope clarified — fix and test New Chart on the user’s non-secure Tailscale HTTP preview.
+
 - 2026-12-07 0009 dispatched round 2 on Codex gpt-6.2-sol from the exact draft head `969c3b3`. Main records remain local to avoid a deploy trigger.
 
 - 2026-12-07 0009 reopened — operator approved the 19/20 pass on draft #11, with no merge or deployment.

@@ -77,3 +77,14 @@ accessibility and implementation integrity.
   existing viewport replay. Preserve the earlier measured cold-load gains.
 - Keep the existing draft PR. No main push, merge, deployment, live account
   write, or package or workflow upgrade.
+
+### Round 2 · New Chart on a tailnet HTTP preview
+
+The phone user reported that Continue without saving leaves New Chart open
+on the Tailscale HTTP preview. Reproduce on a non-secure HTTP origin where
+`crypto.randomUUID` is unavailable. Continue without saving must close the
+dialog and open an editable Untitled chart without a download. Export
+current chart (JSON) must produce one JSON backup and then open Untitled.
+Keep the document ID a random v4 UUID and preserve the existing API and
+secure-context behavior. Run both branches of the dialog against a populated
+sample rather than a blank starting chart.
