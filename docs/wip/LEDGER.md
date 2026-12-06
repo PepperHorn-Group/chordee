@@ -44,6 +44,8 @@ Last health scan: never
 
 ## Log
 
+- 2026-12-06 0009 retest — exact PR head `241db14` scored 17/20 (85%) against the 11/20 baseline. Four viewport replays passed. Node 22 verify, seven docs routes, PWA guard and 41 tests passed. Awaiting review, no merge or release.
+
 - 2026-12-06 0009 in-review — PR #11 head `241db14` green on GitHub. Claude Sonnet 5.5 independent review dispatched. Lead runs the same-scope UI retest on this head.
 
 - 2026-12-06 0009 retest target — operator requests at least 16/20 using the same Impeccable rubric and sampled editor workflows.
