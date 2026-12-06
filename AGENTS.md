@@ -79,7 +79,7 @@ Related words: **"park"** means write a handoff addressed to `future` and set th
 - **Code reaches `main` only through a PR**: implementer opens it → reviewer reviews it → lead merges it. Docs, ledger and project setup commits by the lead go straight to `main`.
 - Implementers push only their own branch (`git push -u origin orch/K-<slug>`) and open a **draft PR** against `main`. Never merge, never push to `main`, never rebase someone else's branch.
 - All agents share one GitHub account, and GitHub won't let an account approve or request changes on its own PR. Reviewers post `gh pr review --comment` with a verdict line. The verdict is what decides the outcome, not GitHub's approval state.
-- Worktrees don't get untracked files such as `.env`. The setup is: `Use Node 22 (at least 22.12) and run npm ci --legacy-peer-deps. Build verification needs no secrets. T3 automatic setup is unverified. See docs/verification.md.`.
+- Worktrees don't get untracked files such as `.env`. The setup is: `Use Node 22.23.5 and run npm ci. Build verification needs no secrets. T3 automatic setup is unverified. See docs/verification.md.`.
 - Dev servers in worktrees use the port from the handoff (`5200 + NNNN*10 + N`, where N = 0 for a single-task item), always with `--host 0.0.0.0`.
 
 ## 5. Ledger rules
@@ -119,7 +119,7 @@ Related words: **"park"** means write a handoff addressed to `future` and set th
 
 - [ ] The return handoff records the evidence or gap for each acceptance criterion. If a required pre-merge criterion remains unproven, report `partial`, or `blocked` if you cannot proceed
 - [ ] Changed user journeys were exercised on the running preview, with actions and observed outcomes recorded under **Proof of done**
-- [ ] Verification commands pass: `npm run build`
+- [ ] Verification commands pass: `npm run check && npm run check:docs && node scripts/check-pwa.mjs && npm run test --if-present`
 - [ ] Only the files you own were changed (`git diff --stat main...HEAD`)
 - [ ] `orch-deslop` run on the diff and your prose, and verify re-run after it
 - [ ] Return handoff written and committed on your branch

@@ -20,7 +20,7 @@ Chord Charts v2 ("chordee2") — a chord chart editor rebuilt with [chenglou/pre
 
 ## Stack
 
-- **Framework**: Astro 5 + React 19
+- **Framework**: Astro 7 + React 19
 - **State**: Zustand (with undo/redo middleware)
 - **Validation**: Zod
 - **Layout engine**: `@chenglou/pretext` — text measurement and line breaking
@@ -32,9 +32,9 @@ Chord Charts v2 ("chordee2") — a chord chart editor rebuilt with [chenglou/pre
 
 ```bash
 npm run dev -- --host 0.0.0.0  # Start dev server (accessible on network)
-npx astro build                 # Production build to dist/
-npx astro preview               # Preview production build
-npx astro check                 # Type checking
+npm run build                   # Production build to dist/
+npm run preview                 # Preview production build
+npm run check                   # Type checking
 ```
 
 ## Architecture
