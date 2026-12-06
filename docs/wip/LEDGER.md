@@ -11,7 +11,7 @@ Next ID: 0010
 
 | K | Title | Status | Waiting on | Owner (provider/model) | Branch | PR | Worktree | T3 task/thread | Spec | Plan | Latest handoff | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 0009 | Editor UI audit fixes | parked | human: draft retained by request; review final head before authorized landing | codex/gpt-6.2-sol | `orch/0009-editor-ui-audit-fixes` | [#11](https://github.com/pepperhorn/chordee/pull/11) | `t3-0f7af983-fdfb6458e8fe8c92` | thread:delegated-task:command%3Amcp%3Afb3e3967-fe9c-41d6-b1da-ad8ab79a9c1c%3Adelegate-task%3Achordee-0009-95-impl-r1 | [spec](../specs/0009-editor-ui-audit-fixes.md) | [plan](../plans/0009-editor-ui-audit-fixes.md) | [95% closeout](../handoffs/2026-12-07-0009-editor-audit-95--lead-to-future.md) | 2026-12-07 |
+| 0009 | Editor UI audit fixes | in-review | review node:delegated-task:command%3Amcp%3A614f91b8-cfd3-418a-9dc0-823de407b1a0%3Adelegate-task%3Achordee-0009-95-review-4f027e3 | codex/gpt-6.2-sol | `orch/0009-editor-ui-audit-fixes` | [#11](https://github.com/pepperhorn/chordee/pull/11) | `t3-0f7af983-fdfb6458e8fe8c92` | thread:delegated-task:command%3Amcp%3Afb3e3967-fe9c-41d6-b1da-ad8ab79a9c1c%3Adelegate-task%3Achordee-0009-95-impl-r1 | [spec](../specs/0009-editor-ui-audit-fixes.md) | [plan](../plans/0009-editor-ui-audit-fixes.md) | [95% closeout](../handoffs/2026-12-07-0009-editor-audit-95--lead-to-future.md) | 2026-12-07 |
 
 ## Done / closed
 
@@ -43,6 +43,8 @@ Next ID: 0010
 Last health scan: never
 
 ## Log
+
+- 2026-12-07 0009 unparked — operator requested merge. Final exact head `4f027e3` is green and sent for independent review.
 
 - 2026-12-07 0009 parked — 19/20 met on final head `4f027e3`. Independent review approved `6c47b1e`; final names and focus fixes pass exact-head checks and browser replay. Draft and dev preview retained.
 
