@@ -119,7 +119,7 @@ Related words: **"park"** means write a handoff addressed to `future` and set th
 
 - [ ] The return handoff records the evidence or gap for each acceptance criterion. If a required pre-merge criterion remains unproven, report `partial`, or `blocked` if you cannot proceed
 - [ ] Changed user journeys were exercised on the running preview, with actions and observed outcomes recorded under **Proof of done**
-- [ ] Verification commands pass: `npm run check && npm run check:docs && node scripts/check-pwa.mjs && npm run test --if-present`
+- [ ] Verification commands pass: `npm run check && npm run check:docs && node scripts/check-pwa.mjs && npm test`
 - [ ] Only the files you own were changed (`git diff --stat main...HEAD`)
 - [ ] `orch-deslop` run on the diff and your prose, and verify re-run after it
 - [ ] Return handoff written and committed on your branch
