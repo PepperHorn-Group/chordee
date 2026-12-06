@@ -11,7 +11,7 @@ Next ID: 0010
 
 | K | Title | Status | Waiting on | Owner (provider/model) | Branch | PR | Worktree | T3 task/thread | Spec | Plan | Latest handoff | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 0009 | Editor UI audit fixes | dispatched | lead: delegate | codex/gpt-6.2-sol | `orch/0009-editor-ui-audit-fixes` | — | T3 | — | [spec](../specs/0009-editor-ui-audit-fixes.md) | [plan](../plans/0009-editor-ui-audit-fixes.md) | [dispatch](../handoffs/2026-12-06-0009-editor-ui-audit-fixes--lead-to-codex.md) | 2026-12-06 |
+| 0009 | Editor UI audit fixes | dispatched | child node:delegated-task:command%3Amcp%3A22e1a140-a258-4c2d-8175-2f0417a90e05%3Adelegate-task%3Achordee-0009-impl-r1 | codex/gpt-6.2-sol | `orch/0009-editor-ui-audit-fixes` | — | T3 | thread:delegated-task:command%3Amcp%3A22e1a140-a258-4c2d-8175-2f0417a90e05%3Adelegate-task%3Achordee-0009-impl-r1 | [spec](../specs/0009-editor-ui-audit-fixes.md) | [plan](../plans/0009-editor-ui-audit-fixes.md) | [dispatch](../handoffs/2026-12-06-0009-editor-ui-audit-fixes--lead-to-codex.md) | 2026-12-06 |
 
 ## Done / closed
 
@@ -44,7 +44,7 @@ Last health scan: never
 
 ## Log
 
-- 2026-12-06 0009 dispatched — editor audit remediation on Codex gpt-6.2-sol, with a local browser retest on the exact PR head.
+- 2026-12-06 0009 dispatched — editor audit remediation on Codex gpt-6.2-sol, with a local browser retest on the exact PR head. Planning and ledger commits stay local pending release approval because main may trigger the Coolify webhook.
 
 - 2026-12-06 0008 merged → closed — workflow setup #10 is on main.
 - 2026-12-06 — initialized the shared workflow ledger with completed merges from the repo review.
