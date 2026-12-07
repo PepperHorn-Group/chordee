@@ -5,12 +5,13 @@
 > Waiting on: `child <taskId>` · `review <taskId>` · `ci` · `human: <why>` · `lead: <next action>`. Set it on every status change. A row needs the lead when it starts with `lead`, or when it's empty and Status is dispatched, in-review, changes-requested, ready, or merged. The lead's Stop hook won't let the lead end its turn while any row needs it.
 > Type: normal items have a spec and plan. Quick items have the title prefix `[quick]` (no spec or plan, a short handoff). PRs adopted by `orch-sweep` have the prefix `[pr]`.
 
-Next ID: 0010
+Next ID: 0011
 
 ## Active
 
 | K | Title | Status | Waiting on | Owner (provider/model) | Branch | PR | Worktree | T3 task/thread | Spec | Plan | Latest handoff | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0010 | HTTP-safe Library and imported chart IDs | dispatched | child node:delegated-task:command%3Amcp%3Af34caf44-be62-42bd-8f9e-36be4a7b8735%3Adelegate-task%3Achordee-0010-http-chart-ids-impl-r1 | codex/gpt-6.2-sol | `orch/0010-http-chart-ids` | — | T3 | thread:delegated-task:command%3Amcp%3Af34caf44-be62-42bd-8f9e-36be4a7b8735%3Adelegate-task%3Achordee-0010-http-chart-ids-impl-r1 | [spec](../specs/0010-http-chart-ids.md) | [plan](../plans/0010-http-chart-ids.md) | [dispatch](../handoffs/2026-12-07-0010-http-chart-ids--lead-to-codex.md) | 2026-12-07 |
 
 ## Done / closed
 
@@ -40,11 +41,13 @@ Next ID: 0010
 | S06 | Correctness | Suppress repeat Library actions while a save or fork is in progress. | `src/components/library/Library.tsx` action handler; #9 review | S | Prevent a double-click from creating two copies | PR #9 review | new |
 | S07 | Test coverage | Add component coverage for the unavailable and empty states and the post-revoke refresh. | `src/components/library/Library.tsx`; #9 fixture tests cover the plugins, not rendered behavior | M | Verify what an owner actually sees | PR #9 review | new |
 | S08 | Rendering | Remove reserved editor bar-action spacing from browser print layout. | PR #11 review reproduced a gap after each section in Ctrl+P; PDF export is unaffected. | S/M | Keeps browser print as compact as exported PDF | PR #11 review | new |
-| S09 | Compatibility | Share the HTTP-safe chart UUID helper with factory Library and missing-ID parsing. | `src/lib/library/factoryLibraryPlugin.ts` and `src/lib/schema.ts` still use the secure-context UUID API. | S | Avoids the same failure in other plain HTTP preview journeys | PR #11 review | new |
+| S09 | Compatibility | Share the HTTP-safe chart UUID helper with factory Library and missing-ID parsing. | `src/lib/library/factoryLibraryPlugin.ts` and `src/lib/schema.ts` still use the secure-context UUID API. | S | Avoids the same failure in other plain HTTP preview journeys | PR #11 review | accepted → 0010 |
 
 Last health scan: never
 
 ## Log
+
+- 2026-12-07 0010 dispatched — accepted S09. Codex gpt-6.2-sol implements HTTP-safe local sample and imported chart IDs. Lead ledger remains local pending landing.
 
 - 2026-12-07 0009 merged → closed — independently reviewed and verified `5e0a006` landed as `59a1be2`. Exact tree matched the approved build.
 
