@@ -5,12 +5,14 @@
 > Waiting on: `child <taskId>` · `review <taskId>` · `ci` · `human: <why>` · `lead: <next action>`. Set it on every status change. A row needs the lead when it starts with `lead`, or when it's empty and Status is dispatched, in-review, changes-requested, ready, or merged. The lead's Stop hook won't let the lead end its turn while any row needs it.
 > Type: normal items have a spec and plan. Quick items have the title prefix `[quick]` (no spec or plan, a short handoff). PRs adopted by `orch-sweep` have the prefix `[pr]`.
 
-Next ID: 0011
+Next ID: 0013
 
 ## Active
 
 | K | Title | Status | Waiting on | Owner (provider/model) | Branch | PR | Worktree | T3 task/thread | Spec | Plan | Latest handoff | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0011 | Edit root and accidentals of a written chord | dispatched | child node:delegated-task:command%3Amcp%3Ac18ea162-ee1c-4f21-8d44-3217460803a4%3Adelegate-task%3Achordee-0011-touch-chord-root-r1 | codex/gpt-6.2-sol | `orch/0011-touch-chord-root` | — | T3 | thread:delegated-task:command%3Amcp%3Ac18ea162-ee1c-4f21-8d44-3217460803a4%3Adelegate-task%3Achordee-0011-touch-chord-root-r1 | [spec](../specs/0011-touch-chord-root.md) | [plan](../plans/0011-touch-chord-root.md) | [dispatch](../handoffs/2026-12-07-0011-touch-chord-root--lead-to-codex.md) | 2026-12-07 |
+| 0012 | Include upper extensions in chord playback | dispatched | child node:delegated-task:command%3Amcp%3Ac18ea162-ee1c-4f21-8d44-3217460803a4%3Adelegate-task%3Achordee-0012-play-chord-extensions-r1 | codex/gpt-6.2-sol | `orch/0012-play-chord-extensions` | — | T3 | thread:delegated-task:command%3Amcp%3Ac18ea162-ee1c-4f21-8d44-3217460803a4%3Adelegate-task%3Achordee-0012-play-chord-extensions-r1 | [spec](../specs/0012-play-chord-extensions.md) | [plan](../plans/0012-play-chord-extensions.md) | [dispatch](../handoffs/2026-12-07-0012-play-chord-extensions--lead-to-codex.md) | 2026-12-07 |
 
 ## Done / closed
 
@@ -46,6 +48,8 @@ Next ID: 0011
 Last health scan: never
 
 ## Log
+
+- 2026-12-07 0011 and 0012 dispatched — operator reports root edits that did not commit and omitted playback tensions. Two disjoint Codex gpt-6.2-sol tasks. Lead ledger remains local pending landing.
 
 - 2026-12-07 0010 merged → closed — independently reviewed `e3fc234` landed as `35c1d77`. The merged tree matches the tested PR.
 
