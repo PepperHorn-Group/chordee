@@ -11,7 +11,7 @@ Next ID: 0013
 
 | K | Title | Status | Waiting on | Owner (provider/model) | Branch | PR | Worktree | T3 task/thread | Spec | Plan | Latest handoff | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 0011 | Edit root and accidentals of a written chord | dispatched | child node:delegated-task:command%3Amcp%3Ac18ea162-ee1c-4f21-8d44-3217460803a4%3Adelegate-task%3Achordee-0011-touch-chord-root-r1 | codex/gpt-6.2-sol | `orch/0011-touch-chord-root` | — | T3 | thread:delegated-task:command%3Amcp%3Ac18ea162-ee1c-4f21-8d44-3217460803a4%3Adelegate-task%3Achordee-0011-touch-chord-root-r1 | [spec](../specs/0011-touch-chord-root.md) | [plan](../plans/0011-touch-chord-root.md) | [dispatch](../handoffs/2026-12-07-0011-touch-chord-root--lead-to-codex.md) | 2026-12-07 |
+| 0011 | Edit root and accidentals of a written chord | in-review | review node:delegated-task:command%3Amcp%3Ac18ea162-ee1c-4f21-8d44-3217460803a4%3Adelegate-task%3Achordee-0011-touch-chord-root-review-5ceca07 | codex/gpt-6.2-sol | `orch/0011-touch-chord-root` | [#14](https://github.com/pepperhorn/chordee/pull/14) | `t3-2fc9c03a-7dfe9f041d31126a` | thread:delegated-task:command%3Amcp%3Ac18ea162-ee1c-4f21-8d44-3217460803a4%3Adelegate-task%3Achordee-0011-touch-chord-root-r1 | [spec](../specs/0011-touch-chord-root.md) | [plan](../plans/0011-touch-chord-root.md) | [return at head](https://github.com/pepperhorn/chordee/blob/5ceca07b5bd25df26ef0f0d4614300e7cb444b2e/docs/handoffs/2026-12-07-0011-touch-chord-root--codex-to-lead.md) | 2026-12-07 |
 | 0012 | Include upper extensions in chord playback | in-review | review node:delegated-task:command%3Amcp%3Ac18ea162-ee1c-4f21-8d44-3217460803a4%3Adelegate-task%3Achordee-0012-play-chord-extensions-review-497a100 | codex/gpt-6.2-sol | `orch/0012-play-chord-extensions` | [#13](https://github.com/pepperhorn/chordee/pull/13) | `t3-da7d85e8-1421696c6efe917f` | thread:delegated-task:command%3Amcp%3Ac18ea162-ee1c-4f21-8d44-3217460803a4%3Adelegate-task%3Achordee-0012-play-chord-extensions-r1 | [spec](../specs/0012-play-chord-extensions.md) | [plan](../plans/0012-play-chord-extensions.md) | [return at head](https://github.com/pepperhorn/chordee/blob/497a100d0aee2899e3c7e161cd0c705fe613fd4c/docs/handoffs/2026-12-07-0012-play-chord-extensions--codex-to-lead.md) | 2026-12-07 |
 
 ## Done / closed
@@ -48,6 +48,8 @@ Next ID: 0013
 Last health scan: never
 
 ## Log
+
+- 2026-12-07 0011 in-review — draft #14 at `5ceca07`, sent for Claude Sonnet 5.5 review after the local 390px regression. Lead will independently exercise the combined root and playback fixes.
 
 - 2026-12-07 0012 in-review — draft #13 exact green `497a100`, 79 local tests including sampler MIDI, sent for Claude Sonnet 5.5 review.
 
