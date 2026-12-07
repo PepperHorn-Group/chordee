@@ -11,7 +11,7 @@ Next ID: 0011
 
 | K | Title | Status | Waiting on | Owner (provider/model) | Branch | PR | Worktree | T3 task/thread | Spec | Plan | Latest handoff | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 0010 | HTTP-safe Library and imported chart IDs | in-review | review node:delegated-task:command%3Amcp%3Af34caf44-be62-42bd-8f9e-36be4a7b8735%3Adelegate-task%3Achordee-0010-http-chart-ids-review-e3fc234 | codex/gpt-6.2-sol | `orch/0010-http-chart-ids` | [#12](https://github.com/pepperhorn/chordee/pull/12) | `t3-558fe109-62140e2b436afcc3` | thread:delegated-task:command%3Amcp%3Af34caf44-be62-42bd-8f9e-36be4a7b8735%3Adelegate-task%3Achordee-0010-http-chart-ids-impl-r1 | [spec](../specs/0010-http-chart-ids.md) | [plan](../plans/0010-http-chart-ids.md) | [return at head](https://github.com/pepperhorn/chordee/blob/e3fc234d9c88aaf2314dfd9785ddbc96195ef6e3/docs/handoffs/2026-12-07-0010-http-chart-ids--codex-to-lead.md) | 2026-12-07 |
+| 0010 | HTTP-safe Library and imported chart IDs | in-review | review node:delegated-task:command%3Amcp%3Ab24ccc01-493b-4fca-9ad1-83372f055055%3Adelegate-task%3Achordee-0010-http-chart-ids-review-e3fc234-r2 | codex/gpt-6.2-sol | `orch/0010-http-chart-ids` | [#12](https://github.com/pepperhorn/chordee/pull/12) | `t3-558fe109-62140e2b436afcc3` | thread:delegated-task:command%3Amcp%3Af34caf44-be62-42bd-8f9e-36be4a7b8735%3Adelegate-task%3Achordee-0010-http-chart-ids-impl-r1 | [spec](../specs/0010-http-chart-ids.md) | [plan](../plans/0010-http-chart-ids.md) | [return at head](https://github.com/pepperhorn/chordee/blob/e3fc234d9c88aaf2314dfd9785ddbc96195ef6e3/docs/handoffs/2026-12-07-0010-http-chart-ids--codex-to-lead.md) | 2026-12-07 |
 
 ## Done / closed
 
@@ -46,6 +46,8 @@ Next ID: 0011
 Last health scan: never
 
 ## Log
+
+- 2026-12-07 0010 review retry — first reviewer failed upstream with HTTP 529 before returning a verdict. Retrying exact green `e3fc234` on the same route.
 
 - 2026-12-07 0010 in-review — linked draft #12 at `e3fc234`, verified hosted CI green, and dispatched Claude Sonnet 5.5 review.
 
