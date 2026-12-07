@@ -11,7 +11,7 @@ Next ID: 0013
 
 | K | Title | Status | Waiting on | Owner (provider/model) | Branch | PR | Worktree | T3 task/thread | Spec | Plan | Latest handoff | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 0012 | Include upper extensions in chord playback | changes-requested | lead: test duplicate Bass-off note correction | codex/gpt-6.2-sol | `orch/0012-play-chord-extensions` | [#13](https://github.com/pepperhorn/chordee/pull/13) | `t3-da7d85e8-1421696c6efe917f` | thread:delegated-task:command%3Amcp%3Ac18ea162-ee1c-4f21-8d44-3217460803a4%3Adelegate-task%3Achordee-0012-play-chord-extensions-r1 | [spec](../specs/0012-play-chord-extensions.md) | [plan](../plans/0012-play-chord-extensions.md) | [return at head](https://github.com/pepperhorn/chordee/blob/497a100d0aee2899e3c7e161cd0c705fe613fd4c/docs/handoffs/2026-12-07-0012-play-chord-extensions--codex-to-lead.md) | 2026-12-07 |
+| 0012 | Include upper extensions in chord playback | in-review | review node:delegated-task:command%3Amcp%3Ac18ea162-ee1c-4f21-8d44-3217460803a4%3Adelegate-task%3Achordee-0012-play-chord-extensions-review-29e7e64 | codex/gpt-6.2-sol | `orch/0012-play-chord-extensions` | [#13](https://github.com/pepperhorn/chordee/pull/13) | `t3-da7d85e8-1421696c6efe917f` | thread:delegated-task:command%3Amcp%3Ac18ea162-ee1c-4f21-8d44-3217460803a4%3Adelegate-task%3Achordee-0012-play-chord-extensions-r1 | [spec](../specs/0012-play-chord-extensions.md) | [plan](../plans/0012-play-chord-extensions.md) | [return at head](https://github.com/pepperhorn/chordee/blob/497a100d0aee2899e3c7e161cd0c705fe613fd4c/docs/handoffs/2026-12-07-0012-play-chord-extensions--codex-to-lead.md) | 2026-12-07 |
 
 ## Done / closed
 
@@ -51,6 +51,8 @@ Next ID: 0013
 Last health scan: never
 
 ## Log
+
+- 2026-12-07 0012 final review — `29e7e64` includes merged root edits and the duplicate Bass-off guitar regression test. All 80 local tests and standard verification passed. Exact-head CI and cross-model review are the remaining merge gates.
 
 - 2026-12-07 0011 merged at `63bc77b` with reviewed tree unchanged. Operator authorized landing both fixes when green. Lead is verifying the small playback correction on that new base.
 
