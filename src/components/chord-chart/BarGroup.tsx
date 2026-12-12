@@ -242,6 +242,9 @@ export function BarGroup({ bar, lineY, print = false }: BarGroupProps) {
                   x={slot.x + slot.width / 2}
                   y={chordBaseline}
                   centered
+                  transform={beat.chordScaleX
+                    ? `translate(${(slot.x + slot.width / 2) * (1 - beat.chordScaleX)}, 0) scale(${beat.chordScaleX}, 1)`
+                    : undefined}
                 />
               ))}
             </g>

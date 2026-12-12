@@ -20,7 +20,11 @@ export interface Harmony {
   key: string
 }
 
-export function selectedHarmony({ chart, ui: { selection } }: ChartState, includeInherited: boolean): Harmony | null {
+export interface SlotHarmony extends Harmony {
+  slotId: string
+}
+
+export function selectedHarmony({ chart, ui: { selection } }: ChartState, includeInherited: boolean): SlotHarmony | null {
   if (!selection?.slotId) return null
   const section = chart.sections.find(({ id }) => id === selection.sectionId)
   const measure = section?.measures.find(({ id }) => id === selection.measureId)
@@ -28,18 +32,21 @@ export function selectedHarmony({ chart, ui: { selection } }: ChartState, includ
   const slot = beat?.slots.find(({ id }) => id === selection.slotId)
   if (!slot || slot.noChord) return null
 
-  const chord = slotChord(slot, chart.meta) ?? (includeInherited ? inheritedChord(chart, slot) : null)
-  return chord ? { chord, key: harmonyKey(chord) } : null
+  const chord = slotChord(slot, chart.meta)
+  if (chord) return { chord, key: harmonyKey(chord), slotId: slot.id }
+  return includeInherited ? inheritedHarmony(chart, slot) : null
 }
 
-function inheritedChord(chart: ChartState["chart"], target: BeatSlot) {
-  let chord: Chord | null = null
+function inheritedHarmony(chart: ChartState["chart"], target: BeatSlot) {
+  let harmony: SlotHarmony | null = null
   for (const section of chart.sections) {
     for (const measure of section.measures) {
       for (const beat of measure.beats) {
         for (const slot of beat.slots) {
-          if (slot === target) return chord
-          chord = slot.noChord ? null : slotChord(slot, chart.meta) ?? chord
+          if (slot === target) return harmony
+          const chord = slotChord(slot, chart.meta)
+          if (chord) harmony = { chord, key: harmonyKey(chord), slotId: slot.id }
+          else if (slot.noChord) harmony = null
         }
       }
     }

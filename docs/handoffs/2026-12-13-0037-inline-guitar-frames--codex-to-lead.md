@@ -2,11 +2,11 @@
 
 - Date: 2026-12-13
 - Type: return
-- Status: blocked
+- Status: open
 - Ledger: 0037 · [Spec](../specs/0037-inline-guitar-frames.md) · [Dispatch](2026-12-13-0037-inline-guitar-frames--lead-to-codex.md)
 - Branch: `orch/0037-inline-guitar-frames` · Worktree: `/home/shaun/.t3/worktrees/chordee/t3-70178056-9ebd096a32227e99`
 - Base: `a90c79b` · Receiver acknowledgement: `983eee8` · Preview port: 5570
-- PR: pending scope clarification
+- PR: pending implementation
 
 ## Goal
 
@@ -16,9 +16,9 @@ Put a guitar frame above each displayed chord change in Full and print, keep the
 
 The dispatch owns the schema, store, frame resolver, `src/lib/layout/*`, chart renderer and settings, playback, PDF libraries, checks and both handoffs. It excludes Compact layout, chord glyph rendering and the Chordl repository. The branch contains only the two handoffs.
 
-## Open question
+## Decisions made
 
-Blocked: Can the implementer also own `src/lib/useChartLayout.ts` and `src/components/export/PdfExportDialog.tsx` for 0037, limited to wiring the frame size into Full and print layout and synchronizing PDF composition with inline artwork and strip mode?
+The lead approved adding `src/lib/useChartLayout.ts` and `src/components/export/PdfExportDialog.tsx` to the owned scope. The changes cover passing frame settings into Full and print layout and coordinating the PDF with inline artwork and strip mode.
 
 - [Editor layout entry point](../../src/components/chord-chart/ChartContainer.tsx#L168) and [PDF layout entry point](../../src/components/export/PdfExportDialog.tsx#L150) both use [the shared layout hook](../../src/lib/useChartLayout.ts#L168). The hook constructs the engine configuration and needs the per-device frame size so the engine reserves the right width and height for both views.
 - [PDF composition](../../src/components/export/PdfExportDialog.tsx#L162) waits for the strip based on the old `enabled` flag. It needs separate gates for the strip and inline SVG artwork so Above chords exports inline frames alone and Both exports both. The page builder clones the source SVG at composition time.
@@ -34,7 +34,7 @@ Blocked: Can the implementer also own `src/lib/useChartLayout.ts` and `src/compo
 | AC5 | Pending implementation. Exercise inline override, strip default, clear and undo. |
 | AC6 | Pending implementation. Compare default, override and replay MIDI in unit and browser sampler tests. |
 | AC7 | Pending implementation. Check legacy parsing, save/reload and deletion or chord-change pruning. |
-| AC8 | Pending PDF ownership and implementation. Verify and attach Above chords and Both PDFs. |
+| AC8 | Pending implementation. Verify and attach Above chords and Both PDFs. |
 | AC9 | Pending implementation. Check Tab order and Enter/Space cycling. |
 | AC10 | Pending implementation. Run the verify chain, apply orch-deslop and rerun verification. |
 

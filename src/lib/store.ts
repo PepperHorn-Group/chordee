@@ -16,8 +16,10 @@ import type {
   TimeSignature,
   ChartMeta,
   GuitarFrameSelection,
+  GuitarFrameMode,
 } from "./schema"
-import { ChordChartSchema } from "./schema"
+import { ChordChartSchema, guitarFrameMode } from "./schema"
+import { harmonyKey, slotChord } from "./plugins/playback/harmony"
 import { optionalAfterEndpoint, optionalEditContext, optionalPastMeter, validOptionalGroups } from "./optionalGroups"
 import { pruneOrphanedVoltas, reallocateEndings, generateRepeatRegionId } from "./voltaState"
 import { validBarlineStylesAt, cycleBarlineStyle } from "./barlineValidation"
@@ -124,6 +126,7 @@ function saveViewPreferences({
 export interface EditorUIState extends DeviceViewPreferences {
   selection: Selection | null
   guitarFrameOverrides: Record<string, GuitarFrameSelection>
+  guitarSlotOverrides: Record<string, GuitarFrameSelection | null>
   isPlaying: boolean
   zoom: number
   showSlashes: boolean
@@ -205,8 +208,9 @@ export interface ChartState {
   /** @deprecated Prefer an explicit document transition API. */
   setChart: (chart: ChordChart) => void
   updateMeta: (meta: Partial<ChartMeta>) => void
-  toggleGuitarFrames: () => void
+  setGuitarFrameMode: (mode: GuitarFrameMode) => void
   setGuitarFrameSelection: (key: string, selection: GuitarFrameSelection) => void
+  setGuitarSlotSelection: (slotId: string, selection: GuitarFrameSelection | null) => void
 
   // Section operations
   addSection: (name?: string) => void
@@ -340,6 +344,34 @@ function findSlot(beat: Beat, slotId: string): BeatSlot | undefined {
   return beat.slots.find((s) => s.id === slotId)
 }
 
+function frameSlotKeys(chart: ChordChart, ids: Set<string>) {
+  const keys = new Map<string, string>()
+  for (const section of chart.sections) for (const measure of section.measures) {
+    for (const beat of measure.beats) for (const slot of beat.slots) {
+      if (!ids.has(slot.id)) continue
+      const chord = slotChord(slot, chart.meta)
+      if (chord) keys.set(slot.id, harmonyKey(chord))
+    }
+  }
+  return keys
+}
+
+function pruneGuitarSlotSelections(previous: ChordChart, chart: ChordChart) {
+  const selections = chart.meta.guitarFrames?.slotSelections
+  if (!selections) return
+  const ids = new Set(Object.keys(selections))
+  if (!ids.size) return
+  const before = frameSlotKeys(previous, ids)
+  const after = frameSlotKeys(chart, ids)
+  for (const id of ids) {
+    if (!after.has(id) || after.get(id) !== before.get(id)) delete selections[id]
+  }
+}
+
+function sameFrame(a: GuitarFrameSelection | null | undefined, { frets, baseFret }: GuitarFrameSelection) {
+  return a?.baseFret === baseFret && frets.every((fret, i) => a.frets[i] === fret)
+}
+
 /** Regroup `section.measures` from index `startIdx` (inclusive) to the end
  *  of the section into bars of `target` meter. Bars before `startIdx` stay
  *  unchanged. Beats from the regrouped range are flattened (preserving
@@ -432,6 +464,7 @@ export const useChartStore = create<ChartState>()(
           ...shareState,
           selection: null,
           guitarFrameOverrides: {},
+          guitarSlotOverrides: {},
           endingPicker: null,
           activeInput: "none",
           focusField: null,
@@ -459,6 +492,7 @@ export const useChartStore = create<ChartState>()(
       // unpaired, or had its repeatRegionId cleared. Cheap (one chart
       // walk) and means callers never have to think about orphans.
       pruneOrphanedVoltas(chart)
+      pruneGuitarSlotSelections(previous, chart)
       pushHistory(description, chart)
       return true
     }
@@ -490,6 +524,7 @@ export const useChartStore = create<ChartState>()(
         ...loadChartViewPreferences(),
         selection: null,
         guitarFrameOverrides: {},
+        guitarSlotOverrides: {},
         isPlaying: false,
         zoom: 100,
         showSlashes: true,
@@ -543,21 +578,21 @@ export const useChartStore = create<ChartState>()(
         })
       },
 
-      toggleGuitarFrames: () => {
+      setGuitarFrameMode: (mode) => {
         const { chart, ui } = get()
-        if (ui.readOnly) return
         const current = chart.meta.guitarFrames
-        const guitarFrames = { enabled: !current?.enabled, selections: current?.selections ?? {} }
-        pushHistory("Toggle guitar frames", { ...chart, meta: { ...chart.meta, guitarFrames } })
+        if (ui.readOnly || guitarFrameMode(current) === mode) return
+        const guitarFrames = { ...current, mode, enabled: mode !== "off", selections: current?.selections ?? {} }
+        pushHistory("Change guitar frame mode", { ...chart, meta: { ...chart.meta, guitarFrames } })
       },
 
       setGuitarFrameSelection: (key, selection) => {
         const { chart, ui } = get()
         const current = chart.meta.guitarFrames
-        if (!current?.enabled) return
+        if (!current || guitarFrameMode(current) === "off") return
         const { frets, baseFret } = selection
         const previous = ui.guitarFrameOverrides[key] ?? current.selections[key]
-        if (previous?.baseFret === baseFret && frets.every((fret, i) => previous.frets[i] === fret)) return
+        if (sameFrame(previous, selection)) return
         const identity = { frets: [...frets], baseFret }
         if (ui.readOnly) {
           set({ ui: { ...ui, guitarFrameOverrides: { ...ui.guitarFrameOverrides, [key]: identity } } })
@@ -565,6 +600,25 @@ export const useChartStore = create<ChartState>()(
         }
         const guitarFrames = { ...current, selections: { ...current.selections, [key]: identity } }
         pushHistory("Change guitar frame", { ...chart, meta: { ...chart.meta, guitarFrames } })
+      },
+
+      setGuitarSlotSelection: (slotId, selection) => {
+        const { chart, ui } = get()
+        const current = chart.meta.guitarFrames
+        if (!current || guitarFrameMode(current) === "off" || !frameSlotKeys(chart, new Set([slotId])).has(slotId)) return
+        const local = ui.guitarSlotOverrides[slotId]
+        const previous = local === undefined ? current.slotSelections?.[slotId] : local
+        if (selection ? sameFrame(previous, selection) : !previous) return
+        const identity = selection && { frets: [...selection.frets], baseFret: selection.baseFret }
+        if (ui.readOnly) {
+          set({ ui: { ...ui, guitarSlotOverrides: { ...ui.guitarSlotOverrides, [slotId]: identity } } })
+          return
+        }
+        const slotSelections = { ...current.slotSelections }
+        if (identity) slotSelections[slotId] = identity
+        else delete slotSelections[slotId]
+        const guitarFrames = { ...current, slotSelections }
+        pushHistory(identity ? "Change slot guitar frame" : "Clear slot guitar frame", { ...chart, meta: { ...chart.meta, guitarFrames } })
       },
 
       // ── Section operations ───────────────────────────────────

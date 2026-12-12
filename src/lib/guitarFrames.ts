@@ -1,6 +1,6 @@
 import { INSTRUMENTS, lookupGuitarChord, positionToMidi, type GuitarChordResult } from "@pepperhorn/chordl-guitar"
 import { harmonyKey, slotChord, type Harmony } from "./plugins/playback/harmony"
-import type { Chord, ChordChart, GuitarFrameSelection } from "./schema"
+import type { ChartMeta, Chord, ChordChart, GuitarFrameSelection } from "./schema"
 import { formatChord } from "./utils"
 
 const guitar = INSTRUMENTS.guitar
@@ -63,4 +63,18 @@ export function selectedGuitarFrame(frames: GuitarFrames, selection?: GuitarFram
     count: result.positions.length,
     midiNotes: positionToMidi(position, guitar.openMidi),
   }
+}
+
+export function resolvedSlotFrame(
+  frames: GuitarFrames,
+  slotId: string,
+  settings: ChartMeta["guitarFrames"],
+  defaults: Record<string, GuitarFrameSelection>,
+  overrides: Record<string, GuitarFrameSelection | null>,
+  advance = false,
+) {
+  const local = overrides[slotId]
+  const override = local === undefined ? settings?.slotSelections?.[slotId] : local
+  const selection = override ?? defaults[frames.key] ?? settings?.selections[frames.key]
+  return { frame: selectedGuitarFrame(frames, selection, advance), overridden: !!override }
 }

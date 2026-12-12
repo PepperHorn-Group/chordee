@@ -168,6 +168,25 @@ const GuitarFrameSelectionSchema = z.object({
   baseFret: z.number().int().positive(),
 })
 
+const GuitarFrameModeSchema = z.enum(["off", "strip", "inline", "both"])
+const GuitarFrameSettingsSchema = z.object({
+  enabled: z.boolean().optional(),
+  mode: GuitarFrameModeSchema.optional(),
+  selections: z.record(GuitarFrameSelectionSchema),
+  slotSelections: z.record(GuitarFrameSelectionSchema).optional(),
+}).transform((settings): typeof settings & { enabled: boolean } => {
+  const mode = guitarFrameMode(settings)
+  return { ...settings, enabled: mode !== "off", mode }
+})
+
+export function guitarFrameMode(settings?: { enabled?: boolean; mode?: GuitarFrameMode }): GuitarFrameMode {
+  return settings?.mode ?? (settings?.enabled ? "strip" : "off")
+}
+
+export function hasInlineGuitarFrames(mode: GuitarFrameMode) {
+  return mode === "inline" || mode === "both"
+}
+
 export const ChartMetaSchema = z.preprocess(
   (raw) => {
     // Migrate legacy `notationType` → `notationDisplay`
@@ -201,10 +220,7 @@ export const ChartMetaSchema = z.preprocess(
     clefDisplay: z.enum(["start", "section", "eachLine"]).default("start"),
     showClef: z.boolean().default(false),
     showKeySignature: z.boolean().default(true),
-    guitarFrames: z.object({
-      enabled: z.boolean(),
-      selections: z.record(GuitarFrameSelectionSchema),
-    }).optional(),
+    guitarFrames: GuitarFrameSettingsSchema.optional(),
     copyright: z.string().default(""),
     footerText: z.string().default(""),
   })
@@ -235,6 +251,7 @@ export type Section = z.infer<typeof SectionSchema>
 export type Clef = z.infer<typeof ClefSchema>
 export type ChartMeta = z.infer<typeof ChartMetaSchema>
 export type GuitarFrameSelection = z.infer<typeof GuitarFrameSelectionSchema>
+export type GuitarFrameMode = z.infer<typeof GuitarFrameModeSchema>
 export type ChordChart = z.infer<typeof ChordChartSchema>
 
 // ── Selection ──────────────────────────────────────────────────────────

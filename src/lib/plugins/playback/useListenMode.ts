@@ -1,5 +1,6 @@
 import { useEffect } from "react"
 import type { selectedGuitarFrame } from "@/lib/guitarFrames"
+import { guitarFrameMode } from "@/lib/schema"
 import { useChartStore, type ChartState } from "@/lib/store"
 import { ensureLoaded, playChord, playGuitarFrame, stopAll } from "./audio-engine"
 import { selectedHarmony, type Harmony } from "./harmony"
@@ -8,7 +9,7 @@ import { usePlaybackStore } from "./playback-store"
 type AuditionSource = "listen" | "replay" | "frame"
 type Frame = NonNullable<ReturnType<typeof selectedGuitarFrame>>
 let active: { source: AuditionSource } | null = null
-let lastPlayed: { key: string; index: number; kind: "frame" | "voicing" } | null = null
+let lastPlayed: { key: string; slotId?: string; index: number; kind: "frame" | "voicing" } | null = null
 
 function cancelAudition() {
   active = null
@@ -21,10 +22,10 @@ function loadSounds() {
 }
 
 function canPlayFrames(state: ChartState) {
-  return state.chart.meta.guitarFrames?.enabled === true && usePlaybackStore.getState().instrument === "guitar"
+  return guitarFrameMode(state.chart.meta.guitarFrames) !== "off" && usePlaybackStore.getState().instrument === "guitar"
 }
 
-function audition(harmony: Harmony, source: AuditionSource, tappedFrame?: Frame) {
+function audition(harmony: Harmony & { slotId?: string }, source: AuditionSource, tappedFrame?: Frame) {
   cancelAudition()
   const request = { source }
   active = request
@@ -36,15 +37,15 @@ function audition(harmony: Harmony, source: AuditionSource, tappedFrame?: Frame)
   loadSounds()
   async function play() {
     let frame = tappedFrame
-    if (!frame && canPlayFrames(useChartStore.getState())) {
-      const { resolveGuitarFrames, selectedGuitarFrame } = await import("@/lib/guitarFrames")
+    if (!frame && harmony.slotId && canPlayFrames(useChartStore.getState())) {
+      const { resolveGuitarFrames, resolvedSlotFrame } = await import("@/lib/guitarFrames")
       if (!isCurrent()) return
-      const { chart, ui, setGuitarFrameSelection } = useChartStore.getState()
-      const selection = ui.guitarFrameOverrides[harmony.key] ?? chart.meta.guitarFrames?.selections[harmony.key]
-      const advance = source === "replay" && previous?.kind === "frame"
-      frame = selectedGuitarFrame(resolveGuitarFrames(harmony.chord, harmony.key), selection, advance) ?? undefined
+      const { chart, ui, setGuitarSlotSelection } = useChartStore.getState()
+      const advance = source === "replay" && previous?.kind === "frame" && previous.slotId === harmony.slotId
+      frame = resolvedSlotFrame(resolveGuitarFrames(harmony.chord, harmony.key), harmony.slotId,
+        chart.meta.guitarFrames, ui.guitarFrameOverrides, ui.guitarSlotOverrides, advance).frame ?? undefined
       if (advance && frame && frame.count > 1) {
-        setGuitarFrameSelection(harmony.key, frame.position)
+        setGuitarSlotSelection(harmony.slotId, frame.position)
       }
     }
 
@@ -52,7 +53,7 @@ function audition(harmony: Harmony, source: AuditionSource, tappedFrame?: Frame)
       ? await playGuitarFrame(harmony.chord, frame.midiNotes, `Guitar frame ${frame.indicator}`, useBass, isCurrent)
       : await playChord(harmony.chord, index, instrument, useBass, isCurrent)
     if (!result || !isCurrent()) return
-    lastPlayed = { key: harmony.key, index, kind: frame ? "frame" : "voicing" }
+    lastPlayed = { key: harmony.key, slotId: harmony.slotId, index, kind: frame ? "frame" : "voicing" }
     setVoicingLabel(result.voicingLabel)
   }
   void play().catch(() => {
@@ -60,7 +61,7 @@ function audition(harmony: Harmony, source: AuditionSource, tappedFrame?: Frame)
   })
 }
 
-export function auditionGuitarFrame(harmony: Harmony, frame: Frame) {
+export function auditionGuitarFrame(harmony: Harmony & { slotId?: string }, frame: Frame) {
   audition(harmony, "frame", frame)
 }
 
@@ -86,7 +87,8 @@ export function useListenMode() {
         setVoicingLabel(null)
       }
       const harmony = selectedHarmony(state, framesEnabled)
-      const harmonyChanged = harmony?.key !== selectedHarmony(previous, previouslyEnabled)?.key
+      const previousHarmony = selectedHarmony(previous, previouslyEnabled)
+      const harmonyChanged = harmony?.key !== previousHarmony?.key || (framesEnabled && harmony?.slotId !== previousHarmony?.slotId)
       if (!selectionChanged && !harmonyChanged) return
 
       if (harmonyChanged || !harmony) {
