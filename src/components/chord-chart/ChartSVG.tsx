@@ -1,5 +1,5 @@
-import { useMemo } from "react"
-import type { LayoutResult, LayoutElement } from "@/lib/layout/types"
+import { lazy, Suspense, useMemo, type ReactNode } from "react"
+import type { LayoutResult, LayoutElement, LayoutLine } from "@/lib/layout/types"
 import { BarGroup, CompactBarGroup } from "./BarGroup"
 import { SectionHeader } from "./SectionHeader"
 import { SlashTies } from "./SlashTie"
@@ -13,6 +13,8 @@ import {
   VoltaSlicesContext,
   RegionMapContext,
 } from "@/lib/voltaState"
+
+const InlineGuitarFrames = lazy(() => import("./InlineGuitarFrames"))
 
 interface ChartSVGProps {
   layout: LayoutResult
@@ -97,6 +99,40 @@ export function ChartSVG({ layout, containerWidth, keyboardTarget, fontConfigOve
   const totalH = layout.totalHeight + headerH + copyrightBlockH
   const scale = print ? 1 : layout.scale ?? 1
   const drawingWidth = compact ? containerWidth : layout.contentWidth ?? containerWidth
+  const hasFrames = layout.lines.some((line) => line.frameBand)
+
+  function renderLines(renderBand?: (line: LayoutLine) => ReactNode) {
+    return layout.lines.map((line, i) => {
+      const system = line.transform
+      const frameHeight = line.frameBand?.height ?? 0
+      const optionalHeight = line.optionalRow?.height ?? 0
+      const primaryOffset = frameHeight + optionalHeight
+      const primaryY = line.y + primaryOffset * (system?.scale ?? 1)
+      const notation = <>
+        {line.elements.map((el) => renderElement(el, primaryY, print, compact))}
+        {(compact || showSlashes) && line.ties && <SlashTies ties={line.ties} compactY={line.compactRhythmY} />}
+      </>
+      const score = line.optionalRow ? <>
+        <g transform={`translate(0, ${optionalHeight})`}>{notation}</g>
+        <OptionalChordRow row={line.optionalRow} interactive={!print && !compact && !readOnly} />
+      </> : notation
+      const contents = <>
+        {frameHeight ? <g transform={`translate(0, ${frameHeight})`}>{score}</g> : score}
+        {renderBand?.(line)}
+      </>
+      const systemTransform = system && `translate(${system.originX * (1 - system.scale)}, 0) scale(${system.scale})`
+      return (
+        <g key={i}
+          className={`chart-line ${compact && line.elements[0]?.type === "bar" ? "system-compact " : ""}${line.sectionId ? `chart-line--section-${line.sectionId.slice(0, 6)}` : ""}`}
+          data-line-index={i}
+          transform={system && !print
+            ? `translate(${system.originX * (1 - system.scale)}, ${line.y}) scale(${system.scale})`
+            : `translate(0, ${line.y})`}>
+          {system && print ? <g transform={systemTransform}>{contents}</g> : contents}
+        </g>
+      )
+    })
+  }
 
   return (
     <FontConfigOverrideProvider value={fontConfigOverride ?? null}>
@@ -105,9 +141,11 @@ export function ChartSVG({ layout, containerWidth, keyboardTarget, fontConfigOve
     <svg
       id={keyboardTarget || compact ? "chart-area" : undefined}
       className={compact ? "chart-svg chart--compact" : "chart-svg"}
-      role="img"
+      role={hasFrames && !print ? "group" : "img"}
       tabIndex={keyboardTarget ? 0 : undefined}
-      onPointerDownCapture={keyboardTarget ? (event) => event.currentTarget.focus({ preventScroll: true }) : undefined}
+      onPointerDownCapture={keyboardTarget ? (event) => {
+        if (!(event.target as Element).closest(".inline-guitar-frame")) event.currentTarget.focus({ preventScroll: true })
+      } : undefined}
       aria-label={`Chord chart: ${meta.title || "Untitled"}`}
       data-header-height={headerH}
       data-total-height={totalH}
@@ -211,29 +249,11 @@ export function ChartSVG({ layout, containerWidth, keyboardTarget, fontConfigOve
 
       {/* Chart body — offset by header height */}
       <g className="chart-body" transform={`translate(0, ${headerH})`}>
-        {layout.lines.map((line, i) => {
-          const system = line.transform
-          const primaryY = line.y + (line.optionalRow?.height ?? 0) * (system?.scale ?? 1)
-          const notation = <>
-            {line.elements.map((el) => renderElement(el, primaryY, print, compact))}
-            {(compact || showSlashes) && line.ties && <SlashTies ties={line.ties} compactY={line.compactRhythmY} />}
-          </>
-          return (
-            <g
-              key={i}
-              className={`chart-line ${compact && line.elements[0]?.type === "bar" ? "system-compact " : ""}${line.sectionId ? `chart-line--section-${line.sectionId.slice(0, 6)}` : ""}`}
-              data-line-index={i}
-              transform={system
-                ? `translate(${system.originX * (1 - system.scale)}, ${line.y}) scale(${system.scale})`
-                : `translate(0, ${line.y})`}
-            >
-              {line.optionalRow ? <>
-                <g transform={`translate(0, ${line.optionalRow.height})`}>{notation}</g>
-                <OptionalChordRow row={line.optionalRow} interactive={!print && !compact && !readOnly} />
-              </> : notation}
-            </g>
-          )
-        })}
+        {hasFrames ? (
+          <Suspense fallback={renderLines()}>
+            <InlineGuitarFrames layout={layout} print={print} renderLines={renderLines} />
+          </Suspense>
+        ) : renderLines()}
       </g>
 
       {/* Chart-level copyright + footer text — 20px below the bottom of the chord chart */}

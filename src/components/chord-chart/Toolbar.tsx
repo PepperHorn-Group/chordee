@@ -1,3 +1,4 @@
+import { guitarFrameMode, type GuitarFrameMode } from "@/lib/schema"
 import { useState, useRef, useCallback, useEffect, type MouseEventHandler, type Ref } from "react"
 import {
   Undo2,
@@ -6,7 +7,6 @@ import {
   Download,
   Upload,
   Music,
-  Guitar,
   Type,
   MessageSquare,
   Info,
@@ -251,7 +251,7 @@ export function Toolbar() {
     exportJSON,
     importJSON,
     updateMeta,
-    toggleGuitarFrames,
+    setGuitarFrameMode,
     applyRawChordEntry,
     toggleEditMode,
   } = store
@@ -480,7 +480,21 @@ export function Toolbar() {
   const isMac = typeof navigator !== "undefined" && navigator.platform?.includes("Mac")
   const mod = isMac ? "⌘" : "Ctrl+"
   const compactSizeText = ui.compactSize === "auto" ? "Auto" : `${Math.round(ui.compactSize * 100)}%`
-  const guitarFramesEnabled = chart.meta.guitarFrames?.enabled === true
+  const frameMode = guitarFrameMode(chart.meta.guitarFrames)
+  const guitarFramesEnabled = frameMode !== "off"
+  const frameModeSetting = (
+    <label className="inline-flex items-center gap-2 px-2 text-sm">
+      Frames
+      <select aria-label="Frames" className="min-h-9 rounded-md border bg-background px-2 text-foreground"
+        value={frameMode} disabled={readOnly}
+        onChange={(event) => setGuitarFrameMode(event.currentTarget.value as GuitarFrameMode)}>
+        <option value="off">Off</option>
+        <option value="strip">Strip</option>
+        <option value="inline">Above chords</option>
+        <option value="both">Both</option>
+      </select>
+    </label>
+  )
   const frameSizeText = `${ui.guitarFrameSize}×`
   const frameSettings = (
     <div className="grid gap-2 text-sm">
@@ -535,8 +549,7 @@ export function Toolbar() {
             <button type="button" className="lyrics-toggle-compact min-h-8 rounded border border-border px-2 text-xs aria-pressed:bg-muted"
               aria-pressed={ui.compactLyrics} onClick={() => store.setCompactLyrics(!ui.compactLyrics)}>Lyrics</button>
           )}
-          <Button type="button" size="sm" variant={guitarFramesEnabled ? "secondary" : "ghost"} disabled={readOnly}
-            aria-pressed={guitarFramesEnabled} onClick={toggleGuitarFrames}>Guitar frames</Button>
+          {frameModeSetting}
           {guitarFramesEnabled && (
             <Popover>
               <PopoverTrigger asChild>
@@ -596,7 +609,7 @@ export function Toolbar() {
           <ToolbarButton icon={Type} label="Dynamics" onClick={toggleShowDynamics} active={ui.showDynamics} className="btn-toggle-dynamics" />
           <ToolbarButton icon={MessageSquare} label="Lyrics" onClick={toggleShowLyrics} active={ui.showLyrics} className="btn-toggle-lyrics" />
           <ToolbarButton icon={Info} label="Instructions" onClick={toggleShowInstructions} active={ui.showInstructions} className="btn-toggle-instructions" />
-          <ToolbarButton icon={Guitar} label="Guitar frames" onClick={toggleGuitarFrames} active={guitarFramesEnabled} disabled={readOnly} />
+          {frameModeSetting}
           {guitarFramesEnabled && <div className="w-full px-2">{frameSettings}</div>}
           <ToolbarButton icon={ui.theme === "dark" ? Moon : Sun} label="Theme" onClick={handleThemeToggle} className="btn-theme-toggle" />
 
@@ -882,9 +895,8 @@ export function Toolbar() {
                   {label}
                 </Button>
               ))}
-              <Button variant={guitarFramesEnabled ? "secondary" : "ghost"} size="sm" disabled={readOnly}
-                aria-pressed={guitarFramesEnabled} onClick={toggleGuitarFrames}>Guitar frames</Button>
             </div>
+            {frameModeSetting}
             {guitarFramesEnabled && <><Separator />{frameSettings}</>}
             <Separator />
             <label className="flex items-center justify-between gap-2 text-sm">

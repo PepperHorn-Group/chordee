@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest"
 import { INSTRUMENTS, lookupGuitarChord, positionToMidi } from "@pepperhorn/chordl-guitar"
 import { aprilShowers } from "../../scripts/fixtures/april-showers"
-import { collectGuitarFrames, resolveGuitarFrames, selectedGuitarFrame } from "./guitarFrames"
+import { z } from "zod"
+import { collectGuitarFrames, resolveGuitarFrames, resolvedSlotFrame, selectedGuitarFrame } from "./guitarFrames"
 import { harmonyKey, selectedHarmony } from "./plugins/playback/harmony"
-import { ChordChartSchema, type Chord } from "./schema"
+import { ChordChartSchema, guitarFrameMode, type Chord } from "./schema"
 import { useChartStore } from "./store"
 
 const guitar = INSTRUMENTS.guitar
@@ -72,30 +73,100 @@ describe("guitar frames", () => {
     const roundTrip = () => ChordChartSchema.parse(JSON.parse(JSON.stringify(chart)))
     expect(roundTrip()).toEqual(chart)
     const { frets, baseFret } = selectedGuitarFrame(first, undefined, true)!.position
-    chart.meta.guitarFrames = { enabled: true, selections: { [first.key]: { frets, baseFret } } }
+    chart.meta.guitarFrames = { enabled: true, mode: "strip", selections: { [first.key]: { frets, baseFret } } }
     expect(roundTrip()).toEqual(chart)
     expect(selectedGuitarFrame(first, roundTrip().meta.guitarFrames?.selections[first.key])?.indicator).toMatch(/^2\//)
     chart.meta.guitarFrames.selections[first.key].baseFret = 50
     expect(selectedGuitarFrame(first, roundTrip().meta.guitarFrames?.selections[first.key])?.indicator).toMatch(/^1\//)
   })
 
-  it("undoes and redoes the frame choice and toggle", () => {
+  it("undoes and redoes the frame choice and mode", () => {
     const chart = aprilShowers()
     const [first] = collectGuitarFrames(chart)
     const position = selectedGuitarFrame(first, undefined, true)!.position
-    const { openLocalDocument, toggleGuitarFrames, setGuitarFrameSelection, undo, redo } = useChartStore.getState()
+    const { openLocalDocument, setGuitarFrameMode, setGuitarFrameSelection, undo, redo } = useChartStore.getState()
     const frames = () => useChartStore.getState().chart.meta.guitarFrames
     openLocalDocument(chart)
-    toggleGuitarFrames()
+    setGuitarFrameMode("strip")
     setGuitarFrameSelection(first.key, position)
     expect(frames()?.selections[first.key]).toEqual({ frets: position.frets, baseFret: position.baseFret })
     undo()
-    expect(frames()).toEqual({ enabled: true, selections: {} })
+    expect(frames()).toEqual({ enabled: true, mode: "strip", selections: {} })
     undo()
     expect(frames()).toBeUndefined()
     redo()
     redo()
     expect(selectedGuitarFrame(first, frames()?.selections[first.key])?.indicator).toMatch(/^2\//)
+  })
+
+  it.each([true, false])("migrates legacy enabled=%s and remains readable by 0036", (enabled) => {
+    const oldSettings = z.object({
+      enabled: z.boolean(),
+      selections: z.record(z.object({
+        frets: z.array(z.number().int().min(-1)).length(6),
+        baseFret: z.number().int().positive(),
+      })),
+    })
+    const chart = aprilShowers()
+    chart.meta.guitarFrames = { enabled, selections: {} }
+    const migrated = ChordChartSchema.parse(chart).meta.guitarFrames
+    expect(guitarFrameMode(migrated)).toBe(enabled ? "strip" : "off")
+    expect(migrated?.mode).toBe(enabled ? "strip" : "off")
+    expect(oldSettings.parse({ ...migrated, slotSelections: {} })).toEqual({ enabled, selections: {} })
+  })
+
+  it("resolves the default and slot override to their exact string MIDI", () => {
+    const chart = aprilShowers()
+    const [harmony] = collectGuitarFrames(chart)
+    const [first, second] = lookupGuitarChord("G6")!.positions
+    const resolve = (slotId: string, advance = false) => resolvedSlotFrame(harmony, slotId,
+      { enabled: true, mode: "both", selections: { [harmony.key]: first }, slotSelections: { bridge: second } },
+      {}, {}, advance)
+    expect(resolve("verse").frame?.midiNotes).toEqual(positionToMidi(first, guitar.openMidi))
+    expect(resolve("bridge").frame?.midiNotes).toEqual(positionToMidi(second, guitar.openMidi))
+    expect(resolve("verse", true).frame?.position).toEqual(second)
+    expect(resolve("bridge", true).frame?.position).toEqual(lookupGuitarChord("G6")!.positions[2])
+  })
+
+  it("uses the shared default without a marker when a saved slot shape is unavailable", () => {
+    const [harmony] = collectGuitarFrames(aprilShowers())
+    const [, shared] = lookupGuitarChord("G6")!.positions
+    const result = resolvedSlotFrame(harmony, "bridge", {
+      enabled: true, mode: "both", selections: { [harmony.key]: shared },
+      slotSelections: { bridge: { frets: shared.frets, baseFret: 50 } },
+    }, {}, {})
+    expect(result.overridden).toBe(false)
+    expect(result.frame?.position).toEqual(shared)
+  })
+
+  it("saves and restores overrides, with pruning in the same history entry as the chord edit or deletion", () => {
+    const chart = aprilShowers()
+    const section = chart.sections[0]
+    const [bar] = section.measures
+    const [beat] = bar.beats
+    const [slot] = beat.slots
+    const [harmony] = collectGuitarFrames(chart)
+    const position = selectedGuitarFrame(harmony, undefined, true)!.position
+    const store = useChartStore.getState()
+    const override = () => useChartStore.getState().chart.meta.guitarFrames?.slotSelections?.[slot.id]
+    store.openLocalDocument(chart)
+    store.setGuitarFrameMode("both")
+    store.setGuitarSlotSelection(slot.id, position)
+    const identity = { frets: position.frets, baseFret: position.baseFret }
+    expect(override()).toEqual(identity)
+    expect(ChordChartSchema.parse(JSON.parse(store.exportJSON())).meta.guitarFrames?.slotSelections?.[slot.id])
+      .toEqual(identity)
+    store.setGuitarSlotSelection(slot.id, null)
+    expect(override()).toBeUndefined()
+    store.undo()
+    store.setSlotChord(section.id, bar.id, beat.id, slot.id, { root: "C", quality: "maj" })
+    expect(override()).toBeUndefined()
+    store.undo()
+    expect(override()).toEqual(identity)
+    store.deleteMeasure(section.id, bar.id)
+    expect(override()).toBeUndefined()
+    store.undo()
+    expect(override()).toEqual(identity)
   })
 
   it("keeps shared chart choices local to the open document", () => {

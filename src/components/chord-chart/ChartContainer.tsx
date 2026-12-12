@@ -14,6 +14,7 @@ import { pickBrandTagline } from "@/lib/brandTaglines"
 import { AboutDialog } from "@/components/about/AboutDialog"
 import { Info, Minus, Plus } from "lucide-react"
 import type { LayoutResult } from "@/lib/layout/types"
+import { guitarFrameMode } from "@/lib/schema"
 
 const GuitarFrameStrip = lazy(() => import("./GuitarFrameStrip"))
 
@@ -144,6 +145,9 @@ export function ChartContainer() {
   const bgColor = useChartStore((s) => s.ui.bgColor)
   const selection = useChartStore((s) => s.ui.selection)
   const chart = useChartStore((s) => s.chart)
+  const frameMode = guitarFrameMode(chart.meta.guitarFrames)
+  const printStrip = frameMode === "strip" || frameMode === "both"
+  const screenStrip = printStrip || (compact && frameMode !== "off")
   const readOnly = useChartStore((s) => s.ui.readOnly)
   const fontConfig = useChartStore((s) => s.ui.fontConfig)
   const addMeasure = useChartStore((s) => s.addMeasure)
@@ -216,10 +220,10 @@ export function ChartContainer() {
         data-zoom={compact ? 100 : zoom}
         style={{ minHeight: 0, overflowAnchor: compact ? "none" : undefined }}
       >
-        {chart.meta.guitarFrames?.enabled && (
+        {(screenStrip || printStrip) && (
           <Suspense fallback={null}>
-            <GuitarFrameStrip className="grid print:hidden" />
-            <GuitarFrameStrip className="hidden print:grid" print />
+            {screenStrip && <GuitarFrameStrip className="grid print:hidden" />}
+            {printStrip && <GuitarFrameStrip className="hidden print:grid" print />}
           </Suspense>
         )}
         <div

@@ -80,4 +80,4 @@ None. If the inline frame band can't keep 4 bars per line at 1280 px at a readab
 
 ## Receiver ack
 
-<!-- implementer -->
+Acknowledged on `a90c79b`. I will add inline frames to Full and print, keep Compact on the shared-default strip, and carry each slot’s selected shape through layout, export, and guitar playback. I will verify AC1–AC10 on port 5570 and return a draft PR. No open questions at acknowledgement.

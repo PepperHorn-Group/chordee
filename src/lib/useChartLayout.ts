@@ -8,6 +8,7 @@ import { printClefWidth } from "./layout/printWidths"
 import { DEFAULT_SPACING, DEFAULT_FONT_SIZES } from "./layout/constants"
 import { resolveMetricsPx, smuflFontFor } from "./glyphs/registry"
 import type { LayoutConfig, LayoutResult } from "./layout/types"
+import { guitarFrameMode, hasInlineGuitarFrames } from "./schema"
 
 const BASE_LINE_GAP = 8
 
@@ -28,6 +29,8 @@ export function useChartLayout(
   const showLyrics = useChartStore((s) => s.ui.showLyrics)
   const showDynamics = useChartStore((s) => print ? s.ui.showDynamics : false)
   const chart = useChartStore((s) => s.chart)
+  const guitarFrameSize = useChartStore((s) => hasInlineGuitarFrames(guitarFrameMode(s.chart.meta.guitarFrames))
+    ? s.ui.guitarFrameSize : undefined)
   const storeFontConfig = useChartStore((s) => s.ui.fontConfig)
   const storeJustification = useChartStore((s) => s.ui.justificationStrategy)
   const measuresPerLineMode = useChartStore((s) => s.ui.measuresPerLineMode)
@@ -102,6 +105,7 @@ export function useChartLayout(
 
     return {
       containerWidth: effectiveContainerWidth,
+      guitarFrameSize,
       signatureMetrics: {
         clefSize: signatureClefSize,
         accidentalAdvance: Math.round(signatureClefSize * signatureMetrics.accidentalFontRatio) * 0.7,
@@ -152,7 +156,7 @@ export function useChartLayout(
       notationDisplay: chart.meta.notationDisplay,
       chartKey,
     }
-  }, [chart, effectiveContainerWidth, fontConfig, justification, measuresPerLine, clef, showClef, showKeySig, clefDisplay, chartKey, print, showLyrics, showDynamics, glyphOverrides])
+  }, [chart, effectiveContainerWidth, guitarFrameSize, fontConfig, justification, measuresPerLine, clef, showClef, showKeySig, clefDisplay, chartKey, print, showLyrics, showDynamics, glyphOverrides])
   const measureFonts = config?.signatureMetrics
   const printHasKeyChanges = print && showKeySig &&
     chart.sections.some(({ measures }) => measures.some(({ keySignature }) => keySignature !== undefined))

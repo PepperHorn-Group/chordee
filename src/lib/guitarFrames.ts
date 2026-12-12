@@ -1,6 +1,6 @@
 import { INSTRUMENTS, lookupGuitarChord, positionToMidi, type GuitarChordResult } from "@pepperhorn/chordl-guitar"
 import { harmonyKey, slotChord, type Harmony } from "./plugins/playback/harmony"
-import type { Chord, ChordChart, GuitarFrameSelection } from "./schema"
+import type { ChartMeta, Chord, ChordChart, GuitarFrameSelection } from "./schema"
 import { formatChord } from "./utils"
 
 const guitar = INSTRUMENTS.guitar
@@ -48,11 +48,15 @@ export function collectGuitarFrames({ sections, meta }: {
   return Array.from(chords, ([key, chord]) => resolveGuitarFrames(chord, key))
 }
 
-export function selectedGuitarFrame(frames: GuitarFrames, selection?: GuitarFrameSelection, advance = false) {
+function framePositionIndex({ result }: GuitarFrames, selection?: GuitarFrameSelection | null) {
+  if (!selection || !result) return -1
+  return result.positions.findIndex(({ baseFret, frets }) =>
+    selection.baseFret === baseFret && frets.every((fret, i) => fret === selection.frets[i]))
+}
+
+function guitarFrameAt(frames: GuitarFrames, match: number, advance: boolean) {
   const { result } = frames
   if (!result?.positions.length) return null
-  const match = selection ? result.positions.findIndex(({ baseFret, frets }) =>
-    selection.baseFret === baseFret && frets.every((fret, i) => fret === selection.frets[i])) : -1
   const index = (Math.max(0, match) + Number(advance)) % result.positions.length
   const position = result.positions[index]
   return {
@@ -63,4 +67,23 @@ export function selectedGuitarFrame(frames: GuitarFrames, selection?: GuitarFram
     count: result.positions.length,
     midiNotes: positionToMidi(position, guitar.openMidi),
   }
+}
+
+export function selectedGuitarFrame(frames: GuitarFrames, selection?: GuitarFrameSelection, advance = false) {
+  return guitarFrameAt(frames, framePositionIndex(frames, selection), advance)
+}
+
+export function resolvedSlotFrame(
+  frames: GuitarFrames,
+  slotId: string,
+  settings: ChartMeta["guitarFrames"],
+  defaults: Record<string, GuitarFrameSelection>,
+  overrides: Record<string, GuitarFrameSelection | null>,
+  advance = false,
+) {
+  const local = overrides[slotId]
+  const override = local === undefined ? settings?.slotSelections?.[slotId] : local
+  const match = framePositionIndex(frames, override)
+  if (match >= 0) return { frame: guitarFrameAt(frames, match, advance), overridden: true }
+  return { frame: selectedGuitarFrame(frames, defaults[frames.key] ?? settings?.selections[frames.key], advance), overridden: false }
 }

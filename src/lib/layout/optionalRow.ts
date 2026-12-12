@@ -87,8 +87,9 @@ function measureItem(chord: OptionalOnset["optional"]["chord"], leading: string,
   return { text, glyphs, width: Math.max(edge, advance), ascent, descent, chordCenter }
 }
 
-function primaryClearance(bars: LayoutBar[], config: LayoutConfig, fonts: ReturnType<typeof optionalFonts>, hasVolta: boolean) {
+export function primaryClearance(bars: LayoutBar[], config: LayoutConfig, hasVolta: boolean) {
   if (config.compact) return hasVolta ? 8 : 0
+  const fonts = optionalFonts(config)
   const { chordBaseline, voltaBracketOffset, hintTextOffset } = getStaveMetrics(fonts.chordScale)
   const stackFont = slashChordFont(config)
   let clearance = hasVolta ? -voltaBracketOffset + 2 : 0
@@ -285,7 +286,7 @@ export function addOptionalRows(layout: LayoutResult, chart: ChordChart, config:
       const { scale, originX } = line.transform ?? { scale: 1, originX: 0 }
       const left = originX + (ROW_PAD - originX) / scale
       const right = originX + (systemWidth - ROW_PAD - originX) / scale
-      const clearance = primaryClearance(bars, config, fonts, bars.some((bar) => voltas.has(bar.measureId)))
+      const clearance = primaryClearance(bars, config, bars.some((bar) => voltas.has(bar.measureId)))
       optionalRow = placeRow(measured, left, right, clearance)
       extra = optionalRow.height * scale
       offset += extra

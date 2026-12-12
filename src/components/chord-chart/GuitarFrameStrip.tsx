@@ -4,6 +4,7 @@ import { collectGuitarFrames, selectedGuitarFrame, type GuitarFrames } from "@/l
 import type { GuitarFrameArtwork } from "@/lib/pdfPages"
 import { auditionGuitarFrame } from "@/lib/plugins/playback/useListenMode"
 import { useChartStore } from "@/lib/store"
+import { guitarFrameMode } from "@/lib/schema"
 
 interface Props {
   className?: string
@@ -13,8 +14,8 @@ interface Props {
 
 function cycleFrame(frames: GuitarFrames) {
   const { chart, ui, setGuitarFrameSelection } = useChartStore.getState()
-  if (!chart.meta.guitarFrames?.enabled) return
-  const selection = ui.guitarFrameOverrides[frames.key] ?? chart.meta.guitarFrames.selections[frames.key]
+  if (guitarFrameMode(chart.meta.guitarFrames) === "off") return
+  const selection = ui.guitarFrameOverrides[frames.key] ?? chart.meta.guitarFrames?.selections[frames.key]
   const next = selectedGuitarFrame(frames, selection, true)
   if (!next) return
   if (next.count > 1) setGuitarFrameSelection(frames.key, next.position)

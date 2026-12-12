@@ -19,6 +19,7 @@ import {
 import { ChartSVG } from "@/components/chord-chart/ChartSVG"
 import { useChartLayout } from "@/lib/useChartLayout"
 import { useChartStore } from "@/lib/store"
+import { guitarFrameMode } from "@/lib/schema"
 import {
   exportChartToPdf,
   paperDimsPt,
@@ -98,6 +99,7 @@ export function PdfExportDialog({ open, onOpenChange, onCloseAutoFocus }: PdfExp
   const chart = useChartStore((s) => s.chart)
   const meta = useChartStore((s) => s.chart.meta)
   const guitarFrameOverrides = useChartStore((s) => s.ui.guitarFrameOverrides)
+  const guitarSlotOverrides = useChartStore((s) => s.ui.guitarSlotOverrides)
   const guitarFrameSize = useChartStore((s) => s.ui.guitarFrameSize)
   const guitarFrameStyle = useChartStore((s) => s.ui.guitarFrameStyle)
   const storeBpl = useChartStore((s) => s.chart.meta.measuresPerLine)
@@ -159,28 +161,39 @@ export function PdfExportDialog({ open, onOpenChange, onCloseAutoFocus }: PdfExp
   const receiveFrameArtwork = useCallback((artwork: GuitarFrameArtwork[] | "error") => {
     setFrameArtwork({ chart, overrides: guitarFrameOverrides, size: guitarFrameSize, style: guitarFrameStyle, artwork })
   }, [chart, guitarFrameOverrides, guitarFrameSize, guitarFrameStyle])
-  const framesEnabled = meta.guitarFrames?.enabled === true
-  const frames = framesEnabled && frameArtwork?.chart === chart && frameArtwork.overrides === guitarFrameOverrides &&
+  const frameMode = guitarFrameMode(meta.guitarFrames)
+  const showFrameStrip = frameMode === "strip" || frameMode === "both"
+  const frames = showFrameStrip && frameArtwork?.chart === chart && frameArtwork.overrides === guitarFrameOverrides &&
     frameArtwork.size === guitarFrameSize && frameArtwork.style === guitarFrameStyle
     ? frameArtwork.artwork : undefined
+  const inlineFrameCount = layout?.lines.reduce((sum, line) => sum + (line.frameBand?.frames.length ?? 0), 0) ?? 0
+  const inlineArtwork = useMemo(() => inlineFrameCount ? { guitarFrameStyle, guitarFrameOverrides, guitarSlotOverrides } : null,
+    [inlineFrameCount, guitarFrameStyle, guitarFrameOverrides, guitarSlotOverrides])
   const [pageState, setPageState] = useState<{
     layout: typeof layout
     copyright: string
     frames: typeof frames
+    inlineArtwork: typeof inlineArtwork
     result: PdfPages | string
   } | null>(null)
 
   useLayoutEffect(() => {
     const source = sourceHost?.querySelector<SVGSVGElement>("svg.chart-svg")
-    if (!source || !layout || (framesEnabled && !frames)) return
+    if (!source || !layout || (showFrameStrip && !frames)) return
     let active = true
-    void document.fonts.ready.then(() => {
+    let observer: MutationObserver | undefined
+    const compose = () => {
       if (!active) return
+      const inline = source.querySelectorAll(".inline-guitar-frame")
+      if (inline.length !== inlineFrameCount || source.querySelector('.inline-guitar-frame[data-frame-state="loading"]')) return
+      observer?.disconnect()
       setPageState({
         layout,
         copyright,
         frames,
-        result: frames === "error" ? "The guitar frames could not be drawn." : buildPdfPages({
+        inlineArtwork,
+        result: frames === "error" || source.querySelector('.inline-guitar-frame[data-frame-state="error"]')
+          ? "The guitar frames could not be drawn." : buildPdfPages({
           source,
           layout,
           guitarFrames: frames,
@@ -191,12 +204,20 @@ export function PdfExportDialog({ open, onOpenChange, onCloseAutoFocus }: PdfExp
           allowScaling: allowScaling && bpl !== "auto",
         }),
       })
+    }
+    void document.fonts.ready.then(() => {
+      if (!active) return
+      if (inlineFrameCount) {
+        observer = new MutationObserver(compose)
+        observer.observe(source, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-frame-state"] })
+      }
+      compose()
     })
-    return () => { active = false }
-  }, [sourceHost, layout, paperWPt, paperHPt, marginPt, meta.title, copyright, allowScaling, bpl, framesEnabled, frames, guitarFrameSize])
+    return () => { active = false; observer?.disconnect() }
+  }, [sourceHost, layout, paperWPt, paperHPt, marginPt, meta.title, copyright, allowScaling, bpl, showFrameStrip, frames, guitarFrameSize, inlineFrameCount, inlineArtwork])
 
   const result = pageState?.layout === layout && pageState.copyright === copyright && pageState.frames === frames &&
-    (!framesEnabled || frames) ? pageState.result : undefined
+    pageState.inlineArtwork === inlineArtwork && (!showFrameStrip || frames) ? pageState.result : undefined
   const pages = typeof result === "object" ? result : undefined
   const fitError = !validMargin ? "Enter a margin between 0 and 2 inches."
     : typeof result === "string" ? result : undefined
@@ -477,7 +498,7 @@ export function PdfExportDialog({ open, onOpenChange, onCloseAutoFocus }: PdfExp
                 aria-hidden="true"
               >
                 {layout && <ChartSVG layout={layout} containerWidth={contentWidthPt} print />}
-                {framesEnabled && (
+                {showFrameStrip && (
                   <Suspense fallback={null}><GuitarFrameStrip print onArtwork={receiveFrameArtwork} /></Suspense>
                 )}
               </div>

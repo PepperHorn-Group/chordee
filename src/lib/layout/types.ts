@@ -28,6 +28,7 @@ export interface PrintLayoutOptions {
 
 export interface LayoutConfig {
   containerWidth: number
+  guitarFrameSize?: number
   print?: PrintLayoutOptions
   compact?: CompactLayoutOptions
   signatureMetrics?: {
@@ -92,6 +93,15 @@ export interface LayoutLine {
   ties?: LayoutTie[]
   compactRhythmY?: number
   optionalRow?: { height: number; items: LayoutOptionalChord[]; unplaced?: string[] }
+  frameBand?: { height: number; frames: LayoutGuitarFrame[] }
+}
+
+export interface LayoutGuitarFrame {
+  slotId: string
+  x: number
+  y: number
+  width: number
+  height: number
 }
 
 export interface LayoutOptionalChord {

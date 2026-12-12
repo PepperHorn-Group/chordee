@@ -1,4 +1,5 @@
 import type { ChordChart, Section, Measure, Beat, BeatSlot } from "../schema"
+import { guitarFrameMode, hasInlineGuitarFrames } from "../schema"
 import { formatChord } from "../utils"
 import { chordToNashville, formatNashville } from "../nashville"
 import { measureRich, measureSlashChord, measurementCache, slashChordFont } from "./cache"
@@ -8,6 +9,7 @@ import { printTextMeasurer } from "./printWidths"
 import { engravingRhythm } from "../slashRhythm"
 import { computeCompactLayout } from "./compact"
 import { addOptionalRows } from "./optionalRow"
+import { addGuitarFrameBands, frameSlotWidth, hasFrameSymbol, inlineFrameSize, type InlineFrameSize } from "./guitarFrames"
 import { connectSlashTies } from "./slashTies"
 import { keyRegions, signatureAccidentals } from "../keyRegions"
 import { inlineSignatureX, openingSignatureGap } from "./signatureSpacing"
@@ -91,11 +93,13 @@ function computeBeatWidth(
   beat: Beat,
   chordWidths: Map<string, number>,
   lyricWidths: Map<string, number>,
-  config: LayoutConfig
+  config: LayoutConfig,
+  frame?: InlineFrameSize,
 ): { natural: number; min: number } {
   const { beatPaddingX } = config.spacing
   const multiplier = DIVISION_MULTIPLIERS[beat.division] ?? 1.0
   const comfortable = MIN_BEAT_WIDTH * multiplier
+  const frameWidth = frameSlotWidth(beat, frame)
 
   // Sum the width needed for all slots — each slot needs space for whatever
   // text is rendered in the chord row. In "nashville" mode the chord row is
@@ -117,8 +121,8 @@ function computeBeatWidth(
     const w = chordWidths.get(slot.noChord ? "N.C." : text) ?? 0
     // Comfortable: at least the slash-friendly minimum. Min: just enough that
     // the chord text doesn't touch (or a tight floor for empty/slash beats).
-    naturalChordWidth += Math.max(w + beatPaddingX, comfortable / beat.slots.length)
-    minSlotWidth = Math.max(minSlotWidth, w + beatPaddingX)
+    naturalChordWidth += Math.max(w + beatPaddingX, frameWidth, comfortable / beat.slots.length)
+    minSlotWidth = Math.max(minSlotWidth, w + beatPaddingX, frameWidth)
   }
 
   let lyricWidth = 0
@@ -150,6 +154,7 @@ interface BarInfo {
   meter: Section["timeSignature"]
   beatWidths: number[]
   minBeatWidths?: number[]
+  frame?: InlineFrameSize
   screenTimeWidth?: number
   naturalWidth: number
   /** Tightest width before chord text / lyrics collide — used for line breaking. */
@@ -174,7 +179,8 @@ function computeBarWidths(
   chart: ChordChart,
   chordWidths: Map<string, number>,
   lyricWidths: Map<string, number>,
-  config: LayoutConfig
+  config: LayoutConfig,
+  frame?: InlineFrameSize,
 ): BarInfo[] {
   const bars: BarInfo[] = []
   const { barPaddingX } = config.spacing
@@ -183,8 +189,9 @@ function computeBarWidths(
     let meter = section.timeSignature
     for (const measure of section.measures) {
       meter = measure.timeSignature ?? meter
+      const measureFrame = frameForMeasure(measure, frame)
       const beats = measure.beats.map((beat) =>
-        computeBeatWidth(beat, chordWidths, lyricWidths, config)
+        computeBeatWidth(beat, chordWidths, lyricWidths, config, measureFrame)
       )
       const beatWidths = beats.map((b) => b.natural)
       const totalBeatWidth = beatWidths.reduce((sum, w) => sum + w, 0)
@@ -201,6 +208,7 @@ function computeBarWidths(
         meter,
         beatWidths,
         minBeatWidths: beats.map((beat) => beat.min),
+        frame: measureFrame,
         naturalWidth,
         minWidth,
       })
@@ -210,7 +218,12 @@ function computeBarWidths(
   return bars
 }
 
-function computePrintBars(chart: ChordChart, config: LayoutConfig, print: NonNullable<LayoutConfig["print"]>): BarInfo[] {
+function frameForMeasure(measure: Measure, frame?: InlineFrameSize) {
+  return frame && measure.beats.some((beat) => beat.slots.some(hasFrameSymbol))
+    ? frame : undefined
+}
+
+function computePrintBars(chart: ChordChart, config: LayoutConfig, print: NonNullable<LayoutConfig["print"]>, frame?: InlineFrameSize): BarInfo[] {
   const textWidth = printTextMeasurer()
   const bars: BarInfo[] = []
   let previousMeter = ""
@@ -225,6 +238,7 @@ function computePrintBars(chart: ChordChart, config: LayoutConfig, print: NonNul
       const timeWidth = showMeter
         ? Math.max(textWidth(String(meter.beats), print.timeSignature), textWidth(String(meter.beatUnit), print.timeSignature)) + 8
         : 0
+      const measureFrame = frameForMeasure(measure, frame)
       const beatWidths = measure.beats.map((beat) => {
         // The renderer gives every subdivision in one beat the same width.
         const slotWidth = Math.max(12, ...beat.slots.map((slot) => {
@@ -235,14 +249,14 @@ function computePrintBars(chart: ChordChart, config: LayoutConfig, print: NonNul
             : textWidth(nashville || (slot.noChord && config.notationDisplay === "nashville" ? "N.C." : ""), print.nashville)
           return Math.max(chordWidth, numberWidth) + 4
         }))
-        return Math.max(slotWidth * beat.slots.length,
+        return Math.max(Math.max(slotWidth, frameSlotWidth(beat, measureFrame)) * beat.slots.length,
           print.showLyrics ? textWidth(beat.lyrics ?? "", config.fonts.lyric) + 8 : 0,
           print.showDynamics ? textWidth(beat.dynamics ?? "", config.fonts.dynamic) + 4 : 0)
       })
       const { start, end } = getMeasureBarlineWidths(measure)
       const width = beatWidths.reduce((sum, beat) => sum + beat, 0) + start + end + config.spacing.barPaddingX * 2
       bars.push({
-        sectionId: section.id, section, measureId: measure.id, measure, meter, beatWidths,
+        sectionId: section.id, section, measureId: measure.id, measure, meter, beatWidths, frame: measureFrame,
         minWidth: width, naturalWidth: width, print: { timeSignature: showMeter ? meter : undefined, timeWidth },
       })
     }
@@ -477,7 +491,7 @@ function fitOversizedBar(bar: BarInfo, available: number, config: LayoutConfig) 
   const fonts = config.screenInkFonts ?? {
     chord: `${config.fonts.chord}, serif`,
     lyric: config.fonts.lyric,
-    nashville: display === "both" ? "500 14px Poppins, sans-serif" : "600 22px Poppins, sans-serif",
+    nashville: config.print?.nashville ?? (display === "both" ? SECONDARY_NASHVILLE_FONT : "600 22px Poppins, sans-serif"),
   }
   const beats = bar.measure.beats.map((beat) => {
     const chord = Math.max(0, ...beat.slots.map((slot) => {
@@ -489,16 +503,18 @@ function fitOversizedBar(bar: BarInfo, available: number, config: LayoutConfig) 
         fonts.nashville,
       ))
     }))
-    const lyrics = config.screenLyricsVisible === false ? undefined : beat.lyrics
+    const lyrics = (config.print?.showLyrics ?? config.screenLyricsVisible) === false ? undefined : beat.lyrics
     const words = lyrics?.match(/[^ \t\r\n]+/gu) ?? []
     const lyric = Math.max(0, ...words.map((word) => {
       const { advance, left, right } = measurementCache.measureInk(word, fonts.lyric)
       return Math.max(advance, right) - Math.min(0, left)
     })) + (lyrics ? 2 * LYRIC_INSET : 0)
-    return { chord, lyric, slots: beat.slots.length }
+    const dynamic = config.print?.showDynamics && beat.dynamics
+      ? measurementCache.measureText(beat.dynamics, config.fonts.dynamic) + 4 : 0
+    return { chord, lyric, dynamic, slots: beat.slots.length, frame: frameSlotWidth(beat, bar.frame) }
   })
-  const minimums = (scale: number) => beats.map(({ chord, lyric, slots }) =>
-    Math.max(lyric, MIN_CONTENT_BEAT_WIDTH, slots * Math.max(MIN_CONTENT_BEAT_WIDTH, chord * scale + beatPaddingX)))
+  const minimums = (scale: number) => beats.map(({ chord, lyric, dynamic, slots, frame }) =>
+    Math.max(lyric, dynamic, MIN_CONTENT_BEAT_WIDTH, slots * Math.max(MIN_CONTENT_BEAT_WIDTH, chord * scale + beatPaddingX, frame)))
   const requiredWidth = (widths: number[]) => rowWidth([edges, ...widths])
   const full = minimums(1)
   if (requiredWidth(full) <= available) {
@@ -552,7 +568,8 @@ function buildLayoutResult(
     const rightInset = config.print ? printEdgeInset(barLine[barLine.length - 1].measure, "end", config) : chartPaddingX
     const leftMargin = leftInset + clefKeySigWidth
     const regularWidth = config.containerWidth - leftMargin - rightInset
-    const availableWidth = config.print
+    const fitSingleBar = barLine.length === 1 && (screen ? config.measuresPerLine === "auto" : !!barLine[0].frame)
+    const availableWidth = config.print && !fitSingleBar
       ? Math.max(regularWidth, printBarsWidth(barLine, config.justification === "equal", shouldShowClef))
       : regularWidth
 
@@ -561,8 +578,7 @@ function buildLayoutResult(
       ? rowWidth(screen.map(({ before, inline }) => before + inline))
       : barLine.reduce((sum, bar, i) => sum + reservedSignatureWidth(bar, i === 0, shouldShowClef), 0)
     const regularBarArea = availableWidth - signatures
-    const needsFit = screen && config.measuresPerLine === "auto" && barLine.length === 1 &&
-      barLine[0].minWidth > regularBarArea
+    const needsFit = fitSingleBar && barLine[0].minWidth > regularBarArea
     // The opening staff extends 4 px to the left of its clef/key anchor.
     const staffInset = needsFit && stub?.keyWidth
       ? Math.max(0, 4 - (leftMargin + openingMeter - stub.keyWidth - stub.timeWidth - stub.gap)) : 0
@@ -671,9 +687,9 @@ function buildLayoutResult(
       const preferred = bar.beatWidths.map((width) => totalNaturalBeat > 0
         ? (width / totalNaturalBeat) * beatAreaWidth : beatAreaWidth / bar.measure.beats.length)
       const minimums = oversized?.minimums ?? bar.minBeatWidths
-      const beatWidths = screen && minimums
+      const beatWidths = (screen || oversized) && minimums
         ? distributeWithMinimums(preferred, minimums, beatAreaWidth) : preferred
-      const lyricWraps = oversized && config.screenLyricsVisible !== false
+      const lyricWraps = oversized && (config.print?.showLyrics ?? config.screenLyricsVisible) !== false
         ? bar.measure.beats.map(({ lyrics }, i) => lyrics ? {
             lines: measurementCache.wrapLyric(lyrics, oversized.lyricFont, beatWidths[i] - 2 * LYRIC_INSET, lyricLineHeight),
             lineHeight: lyricLineHeight,
@@ -849,18 +865,22 @@ export function computeLayout(
   chart: ChordChart,
   config: LayoutConfig
 ): LayoutResult {
-  const layout = computePrimaryLayout(chart, config)
-  if (!chart.sections.some(({ measures }) => measures.some(({ beats }) =>
-    beats.some(({ slots }) => slots.some(({ optional }) => optional))))) return layout
-  return addOptionalRows(layout, chart, config)
+  const frame = (!config.compact || config.print) && hasInlineGuitarFrames(guitarFrameMode(chart.meta.guitarFrames))
+    ? inlineFrameSize(config.guitarFrameSize ?? 1) : undefined
+  const primary = computePrimaryLayout(chart, config, frame)
+  const hasOptional = chart.sections.some(({ measures }) => measures.some(({ beats }) =>
+    beats.some(({ slots }) => slots.some(({ optional }) => optional))))
+  const layout = hasOptional ? addOptionalRows(primary, chart, config) : primary
+  return frame ? addGuitarFrameBands(layout, chart, config, frame) : layout
 }
 
 function computePrimaryLayout(
   chart: ChordChart,
-  config: LayoutConfig
+  config: LayoutConfig,
+  frame?: InlineFrameSize,
 ): LayoutResult {
   if (config.print) {
-    const bars = computePrintBars(chart, config, config.print)
+    const bars = computePrintBars(chart, config, config.print, frame)
     prepareSignatures(chart, bars, config)
     return buildLayoutResult(breakPrintLines(bars, config), config)
   }
@@ -890,7 +910,7 @@ function computePrimaryLayout(
   }
 
   // Step 3-4: Compute bar widths
-  const bars = computeBarWidths(chart, chordWidths, lyricWidths, config)
+  const bars = computeBarWidths(chart, chordWidths, lyricWidths, config, frame)
   prepareSignatures(chart, bars, config)
 
   // Step 5: Line breaking

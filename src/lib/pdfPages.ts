@@ -58,9 +58,13 @@ function inkBounds(group: SVGGElement, ctx: CanvasRenderingContext2D): Rect {
   const coordinateSpace = group.getCTM()!.inverse()
   const bounds = { left: Infinity, top: Infinity, right: -Infinity, bottom: -Infinity }
   for (const el of group.querySelectorAll<SVGGraphicsElement>("text, rect, line, path, circle, ellipse, polyline, polygon")) {
+    // The frame box contains the artwork. Descendants of its nested SVG
+    // report getCTM() relative to a different viewport.
+    const frameBox = el.classList.contains("inline-guitar-frame-target")
+    if (!frameBox && el.closest(".inline-guitar-frame")) continue
     const style = getComputedStyle(el)
-    const stroked = style.stroke !== "none" && style.strokeOpacity !== "0"
-    if (!stroked && (style.fill === "none" || style.fill === "rgba(0, 0, 0, 0)" || style.fillOpacity === "0")) continue
+    const stroked = !frameBox && style.stroke !== "none" && style.strokeOpacity !== "0"
+    if (!frameBox && !stroked && (style.fill === "none" || style.fill === "rgba(0, 0, 0, 0)" || style.fillOpacity === "0")) continue
     if (style.display === "none" || style.opacity === "0") continue
 
     let { x, y, width, height } = el.getBBox()
@@ -219,11 +223,12 @@ function compose(
     const line = layout.lines[index]
     return fitRow(node, inkBounds(node, ctx), line.height, line.y, contentWidth, line.elements[0]?.type === "section-header")
   })
-  const scaled = rows.some((row) => row.scale < 1)
-  if (!allowScaling && scaled) {
+  const pageFitScaled = rows.some((row) => row.scale < 1)
+  if (!allowScaling && pageFitScaled) {
     return "Some notation is too wide at full size. Try wider paper, smaller margins, or a fixed bar count with Allow scaling."
   }
-  if (rows.some((row) => row.scale < MIN_SCALE)) {
+  const scales = rows.map((row, index) => row.scale * (layout.lines[index].transform?.scale ?? 1))
+  if (scales.some((scale) => scale < MIN_SCALE)) {
     return "Some notation would be too small to read. Try fewer bars per line, wider paper or shorter annotations."
   }
 
@@ -288,5 +293,5 @@ function compose(
     }
     return root
   })
-  return { ...paper, artwork, scaled }
+  return { ...paper, artwork, scaled: scales.some((scale) => scale < 1) }
 }

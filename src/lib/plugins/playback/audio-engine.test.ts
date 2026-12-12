@@ -1,8 +1,13 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest"
+import { INSTRUMENTS, lookupGuitarChord, positionToMidi } from "@pepperhorn/chordl-guitar"
+import { aprilShowers } from "../../../../scripts/fixtures/april-showers"
 import { parseChord } from "../../chordParser"
 import { resolveGuitarFrames, selectedGuitarFrame } from "../../guitarFrames"
 import type { Chord } from "../../schema"
+import { useChartStore } from "../../store"
 import { ensureLoaded, playChord, playGuitarFrame } from "./audio-engine"
+import { usePlaybackStore } from "./playback-store"
+import { replaySelectedChord } from "./useListenMode"
 
 const instruments = {
   piano: "acoustic_grand_piano",
@@ -21,6 +26,8 @@ vi.mock("smplr", () => ({
     start({ note }: { note: number }) {
       played.push({ instrument: this.options.instrument, note })
     }
+
+    stop() {}
   },
 }))
 
@@ -252,5 +259,54 @@ describe("MIDI sent by playGuitarFrame", () => {
     await playGuitarFrame(chord, frame.midiNotes, frame.indicator, false, () => true)
     expect(notesOn("bass")).toEqual([])
     expect(notesOn("guitar")).toEqual([bassOff, ...frame.midiNotes])
+  })
+})
+
+describe("replay with the guitar frame strip", () => {
+  it.each([
+    { mode: "strip", view: "full", symbol: "G6", beatIndex: 0, savedOverride: false },
+    { mode: "both", view: "compact", symbol: "F7", beatIndex: 2, savedOverride: true },
+  ] as const)("advances the visible default in $mode on $view", async ({ mode, view, symbol, beatIndex, savedOverride }) => {
+    const chart = aprilShowers()
+    const [section] = chart.sections
+    const [measure] = section.measures
+    const beat = measure.beats[beatIndex]
+    const [slot] = beat.slots
+    const frames = resolveGuitarFrames(slot.chord!)
+    const positions = lookupGuitarChord(symbol)!.positions
+    const { frets, baseFret } = positions.at(-1)!
+    const slotSelections = savedOverride ? { [slot.id]: { frets, baseFret } } : {}
+    chart.meta.guitarFrames = { enabled: true, mode, selections: {}, slotSelections }
+    const store = useChartStore.getState()
+    store.openLocalDocument(chart)
+    store.setViewMode(view)
+    const selection = { type: "slot" as const, sectionId: section.id, measureId: measure.id, beatId: beat.id, slotId: slot.id }
+    store.setSelection(selection)
+    usePlaybackStore.setState({ instrument: "guitar", useBass: true })
+
+    for (const index of [0, 1, 2]) {
+      played.length = 0
+      replaySelectedChord()
+      await vi.waitFor(() => expect(played.length).toBeGreaterThan(0))
+
+      const settings = useChartStore.getState().chart.meta.guitarFrames!
+      const stripFrame = selectedGuitarFrame(frames, settings.selections[frames.key])
+      expect(stripFrame?.position).toEqual(positions[index])
+      expect(settings.slotSelections).toEqual(slotSelections)
+      expect(notesOn("guitar")).toEqual(positionToMidi(positions[index], INSTRUMENTS.guitar.openMidi))
+    }
+
+    if (savedOverride) {
+      store.setGuitarFrameMode("strip")
+      expect(useChartStore.getState().chart.meta.guitarFrames?.slotSelections).toEqual(slotSelections)
+      store.setGuitarFrameMode("both")
+      store.setViewMode("full")
+      store.setSelection(selection)
+      played.length = 0
+      replaySelectedChord()
+      await vi.waitFor(() => expect(played.length).toBeGreaterThan(0))
+      expect(notesOn("guitar")).toEqual(positionToMidi(positions.at(-1)!, INSTRUMENTS.guitar.openMidi))
+      expect(useChartStore.getState().chart.meta.guitarFrames?.slotSelections).toEqual(slotSelections)
+    }
   })
 })
