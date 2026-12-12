@@ -7,7 +7,7 @@
 - Branch: `orch/0037-inline-guitar-frames` · Worktree: `/home/shaun/.t3/worktrees/chordee/t3-70178056-9ebd096a32227e99`
 - Base: `ebf1a6e`, with the same app and scripts as 0038 merge `a90c79b)
 - Receiver acknowledgement: `fa469cf` · Tested implementation: `d263247e649c7fdab63845110f60080948866428`
-- PR: pending creation
+- PR: [#40](https://github.com/pepperhorn/chordee/pull/40) (draft)
 - Preview: `http://localhost:5570`
 
 ## Goal and scope
