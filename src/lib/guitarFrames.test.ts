@@ -128,6 +128,17 @@ describe("guitar frames", () => {
     expect(resolve("bridge", true).frame?.position).toEqual(lookupGuitarChord("G6")!.positions[2])
   })
 
+  it("uses the shared default without a marker when a saved slot shape is unavailable", () => {
+    const [harmony] = collectGuitarFrames(aprilShowers())
+    const [, shared] = lookupGuitarChord("G6")!.positions
+    const result = resolvedSlotFrame(harmony, "bridge", {
+      enabled: true, mode: "both", selections: { [harmony.key]: shared },
+      slotSelections: { bridge: { frets: shared.frets, baseFret: 50 } },
+    }, {}, {})
+    expect(result.overridden).toBe(false)
+    expect(result.frame?.position).toEqual(shared)
+  })
+
   it("saves and restores overrides, with pruning in the same history entry as the chord edit or deletion", () => {
     const chart = aprilShowers()
     const section = chart.sections[0]

@@ -5,8 +5,8 @@ import { INSTRUMENTS, lookupGuitarChord, positionToMidi } from "@pepperhorn/chor
 import { runner } from "./layout-parity/chromium.mjs"
 
 const { chromium } = runner("playwright")
-const origin = "http://localhost:5570"
-const baseline = process.env.CHORDEE_BASE_URL
+const origin = new URL(process.env.CHORDEE_BROWSER_URL ?? "http://localhost:5570").origin
+const baseline = process.env.CHORDEE_BASE_URL && new URL(process.env.CHORDEE_BASE_URL).origin
 const out = process.env.CHORDEE_BROWSER_PROOF
 assert.ok(out, "Set CHORDEE_BROWSER_PROOF to a proof directory")
 await mkdir(out, { recursive: true })
@@ -334,6 +334,33 @@ async function checkMobileReplay() {
   }
 }
 
+async function checkStripReplay() {
+  const { page, close } = await setup(390, { mode: "strip" })
+  try {
+    const indicator = stripG6(page).locator(".guitar-frame-position")
+    await indicator.waitFor()
+    await page.evaluate(() => window.playbackStore.setState({ instrument: "guitar", listenMode: true }))
+    await chartSvg(page).locator(`.slot-group[data-slot-id="${firstId}"] .slot-hit-area`).tap({ force: true })
+    await sampler(page, "strip listen default", 1)
+    const sequence = [await indicator.innerText()]
+    const replay = btn(page, "Replay chord")
+    for (const index of [2, 3]) {
+      await replay.tap()
+      await sampler(page, "strip replay", index)
+      sequence.push(await indicator.innerText())
+    }
+    const settings = await page.evaluate(() => window.chartStore.getState().chart.meta.guitarFrames)
+    assert.deepEqual({ sequence, slotSelections: settings.slotSelections ?? {} }, {
+      sequence: ["1/4", "2/4", "3/4"], slotSelections: {},
+    })
+    const { frets, baseFret } = lookupGuitarChord("G6").positions[2]
+    assert.deepEqual(Object.values(settings.selections), [{ frets, baseFret }])
+    evidence.stripReplay = sequence
+  } finally {
+    await close()
+  }
+}
+
 async function verifyPdfParity() {
   if (!baseline) return
   for (const enabled of [false, true]) {
@@ -355,6 +382,7 @@ async function verifyPdfParity() {
 }
 
 try {
+  await checkStripReplay()
   for (const width of [320, 390, 1280]) await checkGeometry(width)
   await checkJourney()
   await checkMobileReplay()

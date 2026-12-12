@@ -6,7 +6,7 @@
 - Ledger: 0037 · [Spec](../specs/0037-inline-guitar-frames.md) · [Dispatch](2026-12-13-0037-inline-guitar-frames--lead-to-codex.md)
 - Branch: `orch/0037-inline-guitar-frames` · Worktree: `/home/shaun/.t3/worktrees/chordee/t3-70178056-9ebd096a32227e99`
 - Base: `ebf1a6e`, with the same app and scripts as 0038 merge `a90c79b)
-- Receiver acknowledgement: `fa469cf` · Tested implementation: `d263247e649c7fdab63845110f60080948866428`
+- Receiver acknowledgement: `fa469cf` · Round 1 implementation: `d263247e649c7fdab63845110f60080948866428`
 - PR: [#40](https://github.com/pepperhorn/chordee/pull/40) (draft)
 - Preview: `http://localhost:5570`
 
@@ -27,11 +27,11 @@ Local browser runs used Chromium 156.0.8078.4 at device scale 2. The candidate p
 | AC3 | Pass. At a 1280 px viewport and 1.0×, April Showers A packed `[4, 4]` bars. The 52 × 54 px base frame box held a 33.28 px fret grid measured between the outside strings. |
 | AC4 | Pass. 45 geometry checks covered all four modes at 320, 390 and 1280 px and 0.6×, 1.0× and 1.6×, plus an inline stress chart with two changes in one beat, optional chords and a long lyric. The checker found zero frame collisions or horizontal overflow. At 320 px the stress chart wrapped the lyric and scaled one system at 1.0× and 1.6×. |
 | AC5 | Pass. In Both, clicking the first G6 produced an override dot and changed only that slot. Clicking the strip advanced the default for the second G6 while preserving the first selection. Right-click and Delete cleared the override, and Undo restored it. Store tests also verified undo and redo of the mode and default. |
-| AC6 | Pass. Unit tests compared both default and override MIDI with Chordl `positionToMidi`. Eleven sampler-boundary browser checks covered listen, inline and strip taps, Enter and Space, and the 390 px Replay chord button. Two replays advanced the first G6 from shape 1 to 2 to 3 while the other G6 stayed on shape 1. This test stubbed the soundfont sampler and verified the note messages. |
+| AC6 | Pass on r2. Unit tests confirmed that Full + Strip and Compact + Both advance the shared default, leave slot overrides untouched, and send the strip shape's `positionToMidi` notes. Compact + Both also recovered the saved override on returning to Full. At 390 px the G6 strip advanced `1/4 → 2/4 → 3/4` with matching sampler MIDI. The existing Above chords case still advanced only the selected slot. [14 sampler checks](/tmp/chordee-0037-r2-proof.znt9X3/browser-evidence.json) |
 | AC7 | Pass. Unit tests mapped legacy booleans to Strip and Off, confirmed parsing with the 0036 frame schema, and verified pruning and undo on a chord edit and bar deletion. The browser exported JSON, reloaded the app, imported it and recovered the selected G6 override and shared default. |
 | AC8 | Pass. The default A4 Above chords export occupied one page and Both occupied two. The PDF preview contained all nine inline frames, matched the on-screen override's finger coordinates and showed the strip only in Both. Inspected raster output from both downloads. [Above chords PDF](/tmp/chordee-0037-proof.ZjVMXo/april-inline.pdf) · [Both PDF](/tmp/chordee-0037-proof.ZjVMXo/april-both.pdf) |
 | AC9 | Pass. From the first inline frame, Tab advanced through the remaining eight in score order. Enter and Space each advanced the focused frame and sent its notes to the sampler. |
-| AC10 | Pass. Node 22.23.5 passed type, doc, PWA and unit checks with 408 tests across 24 files after the orch-deslop pass. |
+| AC10 | Pass. Node 22.23.5 passed type, doc, PWA and unit checks with 411 tests across 24 files after the round 2 orch-deslop pass. |
 
 ### April Showers screenshots
 
@@ -49,14 +49,22 @@ npm run check && npm run check:docs && node scripts/check-pwa.mjs && npm test
 npm run dev -- --host 0.0.0.0 --port 5570
 ```
 
-Run [the browser checker](../../scripts/check-inline-guitar-frames.mjs) against the dev server. Set `CHORDEE_BROWSER_MODULES` to the Playwright 1.64.1 runner, and `CHORDEE_BROWSER_PROOF` to the artifact directory. For the optional PDF byte comparison, run an isolated checkout of `a90c79b` on port 5571 and set `CHORDEE_BASE_URL=http://localhost:5571`.
+Run [the browser checker](../../scripts/check-inline-guitar-frames.mjs) against the dev server. Set `CHORDEE_BROWSER_MODULES` to the Playwright 1.64.1 runner, and `CHORDEE_BROWSER_PROOF` to the artifact directory. Set `CHORDEE_BROWSER_URL` to override the candidate origin, which defaults to `http://localhost:5570`. For the optional PDF byte comparison, run an isolated checkout of `a90c79b` on port 5571 and set `CHORDEE_BASE_URL=http://localhost:5571`.
 
 ## Decisions made
 
 - The lead approved adding `src/lib/useChartLayout.ts` and `src/components/export/PdfExportDialog.tsx` to pass frame settings into Full and print layout and to wait for inline artwork in the PDF.
 - Right-click or Delete clears an override. On a read-only chart, frame changes stay in the open document's local UI state.
 - The frame band goes above the optional row. Diagrams use the existing Chordl SVG output inside the score SVG. PDF pagination measures the engine's frame box because each nested SVG has its own coordinate system.
-- Saved charts retain the legacy `enabled` boolean, so a 0036 reader can show the shared-default strip for any active mode. Inherited guitar auditions use the previous written slot's resolved shape until a new chord or N.C.
+- Saved charts retain the legacy `enabled` boolean, so a 0036 reader can show the shared-default strip for any active mode. Inherited guitar auditions use the previous written harmony until a new chord or N.C. With frames active, playback uses slot overrides in Full with Above chords or Both and the shared default wherever the strip is the only view.
+
+## Round 2
+
+The review at `1fb16ea0132fadfbc4e74e06245dceb094d0542b` found that Strip and Compact replay always wrote slot selections. On that head the new 390 px browser assertion observed G6 at `1/4 → 1/4 → 1/4` with a new override on the first slot. The focused Compact unit check also played a saved F7 override while the strip showed the default.
+
+The fix limits playback overrides to Full with Above chords or Both. Strip and Compact replay advance the harmony default. Stored overrides survive view and mode changes, and inline print still uses them. Both review suggestions were implemented. A stale override falls back to the current shared default without a marker, and the browser checker accepts candidate and base origins through environment variables.
+
+The browser checker passed 45 geometry and 14 sampler assertions, including the failing Strip case, both inline PDF modes and byte-identical Off and Strip exports against `a90c79b`. The cleanup pass simplified frame state handling and removed unused test setup. [Round 2 browser evidence](/tmp/chordee-0037-r2-proof.znt9X3/browser-evidence.json) · [Verify output](/tmp/chordee-0037-r2-proof.znt9X3/verify.log)
 
 ## Follow-ups
 
