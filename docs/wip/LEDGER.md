@@ -11,7 +11,7 @@ Next ID: 0039
 
 | K | Title | Status | Waiting on | Owner (provider/model) | Branch | PR | Worktree | T3 task/thread | Spec | Plan | Latest handoff | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 0037 | PVG-style guitar frames above each chord change (per-occurrence shapes, Full + print; Frames mode Off/Strip/Above/Both) | changes-requested | child 0037 impl r2 (thread …af453119): strip-mode replay writes hidden slot overrides (r1 blocker @1fb16ea) | codex/gpt-6.2-sol high | orch/0037-inline-guitar-frames | [#40](https://github.com/pepperhorn/chordee/pull/40) | — | — | [spec](../specs/0037-inline-guitar-frames.md) | in handoff | [dispatch](../handoffs/2026-12-13-0037-inline-guitar-frames--lead-to-codex.md) | 2026-12-13 |
+| 0037 | PVG-style guitar frames above each chord change (per-occurrence shapes, Full + print; Frames mode Off/Strip/Above/Both) | in-review | review node:delegated-task:…e3d53c1f (r2, claude-sonnet-5-5 high @81ce06d) | codex/gpt-6.2-sol high | orch/0037-inline-guitar-frames | [#40](https://github.com/pepperhorn/chordee/pull/40) | — | — | [spec](../specs/0037-inline-guitar-frames.md) | in handoff | [dispatch](../handoffs/2026-12-13-0037-inline-guitar-frames--lead-to-codex.md) | 2026-12-13 |
 
 ## Done / closed
 
