@@ -11,12 +11,12 @@ Next ID: 0039
 
 | K | Title | Status | Waiting on | Owner (provider/model) | Branch | PR | Worktree | T3 task/thread | Spec | Plan | Latest handoff | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 0037 | PVG-style guitar frames above each chord change (per-occurrence shapes, Full + print; Frames mode Off/Strip/Above/Both) | in-review | review node:delegated-task:…e3d53c1f (r2, claude-sonnet-5-5 high @81ce06d) | codex/gpt-6.2-sol high | orch/0037-inline-guitar-frames | [#40](https://github.com/pepperhorn/chordee/pull/40) | — | — | [spec](../specs/0037-inline-guitar-frames.md) | in handoff | [dispatch](../handoffs/2026-12-13-0037-inline-guitar-frames--lead-to-codex.md) | 2026-12-13 |
 
 ## Done / closed
 
 | K | Title | PR | Merged | Notes |
 |---|---|---|---|---|
+| 0037 | PVG-style guitar frames above each chord change (per-occurrence shapes, Full + print; Frames mode Off/Strip/Above/Both) | [#40](https://github.com/pepperhorn/chordee/pull/40) | `8f8afd1` | Operator chose per-occurrence shapes, Full + print. Merged under "merge anything green". r1 asked for changes: Strip-mode replay wrote hidden slot overrides. [r2 approved](https://github.com/pepperhorn/chordee/pull/40#pullrequestreview-6314992179) and green at `81ce06d`. Scope extended to useChartLayout and PdfExportDialog. April Showers fits 4 bars per line at 1280 px with a 33 px grid. Off/Strip have zero layout drift and byte-identical PDFs. Merged-main verify passed (411 tests). |
 | 0038 | [quick] Guitar frames: borderless tiles, size slider (0.6–1.6×), Standard/Hand-drawn switch (per device) | [#39](https://github.com/pepperhorn/chordee/pull/39) | `a90c79b` | Operator requested it. Merged under "merge anything green". r1 (claude-sonnet-5-5) approved and green at `7115be5`. Dark tiles keep their fill for readability. Merged-main verify passed (404 tests). Review nits: a test for each settings render site, snapping stored size to the 0.05 step. |
 | 0036 | Guitar frame strip (chordl mini frames, tap to cycle, playback matches) | [#38](https://github.com/pepperhorn/chordee/pull/38) | `2f37dbd` | Operator requested it. Merged under "merge anything green". r1 (claude-sonnet-5-5) approved and green at `9f7656d`. Needed chordl-react 0.6.0, released by pushing tag `chordl-react@0.6.0` (OIDC release workflow). Frames-off parity: 159 cases match, PDF byte-identical. Merged-main verify passed (404 tests). |
 | 0035 | [quick] Stacked slash chords | [#37](https://github.com/pepperhorn/chordee/pull/37) | `02064fd` | Operator approved it. Merged under "merge anything green". [r1 approved](https://github.com/pepperhorn/chordee/pull/37#pullrequestreview-6309675117) and green at `38a71d4`. Slash chords are 20–34% narrower. Merged-main verify passed (388 tests). |
