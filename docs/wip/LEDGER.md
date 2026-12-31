@@ -7,12 +7,13 @@
 > GBrain: the Log line that closes a row ends with `GBrain: <slugs>`, `GBrain: none` (nothing worth keeping) or `GBrain: pending` (unreachable, still to write back).
 > Type: normal items have a spec and plan. Quick items have the title prefix `[quick]` (no spec or plan, a short handoff). PRs adopted by `orch-sweep` have the prefix `[pr]`.
 
-Next ID: 0039
+Next ID: 0040
 
 ## Active
 
 | K | Title | Status | Waiting on | Autonomy | Owner (provider/model) | Branch | PR | Worktree | T3 task/thread | Spec | Plan | Latest handoff | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0039 | [quick] Move from npm to pnpm | dispatched | lead: delegate | gated | codex/latest:sol | orch/0039-pnpm | — | — | — | — | — | docs/handoffs/2026-12-31-0039-pnpm--lead-to-codex.md | 2026-12-31 |
 
 ## Done / closed
 
