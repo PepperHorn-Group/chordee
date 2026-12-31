@@ -13,12 +13,12 @@ Next ID: 0040
 
 | K | Title | Status | Waiting on | Autonomy | Owner (provider/model) | Branch | PR | Worktree | T3 task/thread | Spec | Plan | Latest handoff | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 0039 | [quick] Move from npm to pnpm | ready | lead: merge | gated | codex/latest:sol | orch/0039-pnpm | https://github.com/PepperHorn-Group/chordee/pull/41 | — | — | — | — | docs/handoffs/2026-12-31-0039-pnpm--lead-to-codex.md | 2026-12-31 |
 
 ## Done / closed
 
 | K | Title | PR | Merged | Notes |
 |---|---|---|---|---|
+| 0039 | [quick] Move from npm to pnpm | https://github.com/PepperHorn-Group/chordee/pull/41 | 2026-12-31 | https://github.com/PepperHorn-Group/chordee/pull/41 merged; candidate: VERIFY_CMD (npm form), pnpm run check, check:docs + check-pwa, pnpm test, docker build; main: same at ab36030c0a8063a333ab8c118e96c5904d3bdf7a; deploy finished, 35 precached URLs 200, editor hydrates; still pending: none (service worker install failure predates this, S52); VERIFY_CMD and WORKTREE_SETUP now pnpm only; kept: none |
 | 0037 | PVG-style guitar frames above each chord change (per-occurrence shapes, Full + print; Frames mode Off/Strip/Above/Both) | [#40](https://github.com/pepperhorn/chordee/pull/40) | `8f8afd1` | Operator chose per-occurrence shapes, Full + print. Merged under "merge anything green". r1 asked for changes: Strip-mode replay wrote hidden slot overrides. [r2 approved](https://github.com/pepperhorn/chordee/pull/40#pullrequestreview-6314992179) and green at `81ce06d`. Scope extended to useChartLayout and PdfExportDialog. April Showers fits 4 bars per line at 1280 px with a 33 px grid. Off/Strip have zero layout drift and byte-identical PDFs. Merged-main verify passed (411 tests). |
 | 0038 | [quick] Guitar frames: borderless tiles, size slider (0.6–1.6×), Standard/Hand-drawn switch (per device) | [#39](https://github.com/pepperhorn/chordee/pull/39) | `a90c79b` | Operator requested it. Merged under "merge anything green". r1 (claude-sonnet-5-5) approved and green at `7115be5`. Dark tiles keep their fill for readability. Merged-main verify passed (404 tests). Review nits: a test for each settings render site, snapping stored size to the 0.05 step. |
 | 0036 | Guitar frame strip (chordl mini frames, tap to cycle, playback matches) | [#38](https://github.com/pepperhorn/chordee/pull/38) | `2f37dbd` | Operator requested it. Merged under "merge anything green". r1 (claude-sonnet-5-5) approved and green at `9f7656d`. Needed chordl-react 0.6.0, released by pushing tag `chordl-react@0.6.0` (OIDC release workflow). Frames-off parity: 159 cases match, PDF byte-identical. Merged-main verify passed (404 tests). |
@@ -129,6 +129,7 @@ Last health scan: 2026-12-08
 
 ## Log
 
+- 2026-12-31 0039 ready→closed — https://github.com/PepperHorn-Group/chordee/pull/41 merged; candidate: VERIFY_CMD (npm form), pnpm run check, check:docs + check-pwa, pnpm test, docker build; main: same at ab36030c0a8063a333ab8c118e96c5904d3bdf7a; deploy finished, 35 precached URLs 200, editor hydrates; still pending: none (service worker install failure predates this, S52); VERIFY_CMD and WORKTREE_SETUP now pnpm only; kept: none. GBrain: gotchas/pnpm-move-astro-static-pwa
 - 2026-12-31 0039 — gate allowed at 1b226bdb97e22ddeacd0f485883ac0bcf5eb3036, human approval in thread
 - 2026-12-31 0039 in-review→ready — gate human at 1b226bdb97e22ddeacd0f485883ac0bcf5eb3036, would be human: stage-shadow, protected-subsystem, protected-path, deploys-unknown, checks-pending (skipped Proof)
 - 2026-12-31 0039 — review: round=1 seat=a coverage=full, thread thread:delegated-task:command%3Amcp%3Ab3685b53-ae84-49c1-a2bd-cfa52d9a129d%3Adelegate-task%3A0039-review-r1-a, Anthropic, sha=1b226bdb97e22ddeacd0f485883ac0bcf5eb3036, https://github.com/PepperHorn-Group/chordee/pull/41#pullrequestreview-6570205780
