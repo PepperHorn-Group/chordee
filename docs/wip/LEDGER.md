@@ -13,7 +13,7 @@ Next ID: 0040
 
 | K | Title | Status | Waiting on | Autonomy | Owner (provider/model) | Branch | PR | Worktree | T3 task/thread | Spec | Plan | Latest handoff | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 0039 | [quick] Move from npm to pnpm | ready | human: approve merge of https://github.com/PepperHorn-Group/chordee/pull/41 | gated | codex/latest:sol | orch/0039-pnpm | https://github.com/PepperHorn-Group/chordee/pull/41 | — | — | — | — | docs/handoffs/2026-12-31-0039-pnpm--lead-to-codex.md | 2026-12-31 |
+| 0039 | [quick] Move from npm to pnpm | ready | lead: merge | gated | codex/latest:sol | orch/0039-pnpm | https://github.com/PepperHorn-Group/chordee/pull/41 | — | — | — | — | docs/handoffs/2026-12-31-0039-pnpm--lead-to-codex.md | 2026-12-31 |
 
 ## Done / closed
 
@@ -129,6 +129,7 @@ Last health scan: 2026-12-08
 
 ## Log
 
+- 2026-12-31 0039 — gate allowed at 1b226bdb97e22ddeacd0f485883ac0bcf5eb3036, human approval in thread
 - 2026-12-31 0039 in-review→ready — gate human at 1b226bdb97e22ddeacd0f485883ac0bcf5eb3036, would be human: stage-shadow, protected-subsystem, protected-path, deploys-unknown, checks-pending (skipped Proof)
 - 2026-12-31 0039 — review: round=1 seat=a coverage=full, thread thread:delegated-task:command%3Amcp%3Ab3685b53-ae84-49c1-a2bd-cfa52d9a129d%3Adelegate-task%3A0039-review-r1-a, Anthropic, sha=1b226bdb97e22ddeacd0f485883ac0bcf5eb3036, https://github.com/PepperHorn-Group/chordee/pull/41#pullrequestreview-6570205780
 - 2026-12-31 0039 dispatched→in-review — 1b226bdb97e22ddeacd0f485883ac0bcf5eb3036, local branch orch/0039-pnpm, 0 assumed; standard review node:delegated-task:command%3Amcp%3Ab3685b53-ae84-49c1-a2bd-cfa52d9a129d%3Adelegate-task%3A0039-review-r1-a, thread thread:delegated-task:command%3Amcp%3Ab3685b53-ae84-49c1-a2bd-cfa52d9a129d%3Adelegate-task%3A0039-review-r1-a, claude-sonnet-5-6, Anthropic; worktree /home/shaun/.t3/worktrees/chordee/t3-7e92ea30-6e6f9f6b4fe1dae3, started on t3/0039-review-r1
