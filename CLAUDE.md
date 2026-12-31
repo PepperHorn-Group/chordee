@@ -33,10 +33,10 @@ Chord Charts v2 ("chordee2") — a chord chart editor rebuilt with [chenglou/pre
 ## Commands
 
 ```bash
-npm run dev -- --host 0.0.0.0  # Start dev server (accessible on network)
-npm run build                   # Production build to dist/
-npm run preview                 # Preview production build
-npm run check                   # Type checking
+pnpm run dev --host 0.0.0.0     # Start dev server (accessible on network)
+pnpm run build                  # Production build to dist/
+pnpm run preview                # Preview production build
+pnpm run check                  # Type checking
 ```
 
 ## Architecture
@@ -78,7 +78,7 @@ Always add contextual class names to elements alongside Tailwind utility classes
 Always use `--host 0.0.0.0` when starting dev servers:
 
 ```bash
-npm run dev -- --host 0.0.0.0
+pnpm run dev --host 0.0.0.0
 ```
 
 ## Music Fonts

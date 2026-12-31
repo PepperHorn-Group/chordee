@@ -9,7 +9,7 @@
 - **Port (if running a server):** 5590 and 5591
 - **Lead thread:** mcp:launch:a45dd072ed29b484c8899e10e2ebaca1cbd83bb975e6d593a613cfe9ed91f81f
 - **Bulletin:** `docs/handoffs/0039-notes.md` on the main branch. Missing means no notes yet
-- **Status:** open
+- **Status:** closed
 
 ## Goal
 The project installs, builds, tests and ships with pnpm 10.33.0 instead of npm. The built site is the same as the one `main` builds. No dependency is upgraded, added beyond what the code already imports, or removed. The human approved this change of dependency tool.

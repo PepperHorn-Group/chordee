@@ -54,7 +54,7 @@ When anyone says **"hand over"**, **"handover"**, **"hand off"**, **"handoff"** 
 - **Code reaches `main` only through a PR**: implementer opens it → reviewer reviews it → lead merges it.
 - Implementers push only their own branch (`git push -u origin orch/K-<slug>`) and open a **draft PR** against `main`, or the PR base their handoff names. Never merge, push to `main`, rebase someone else's branch, or close someone else's PR or issue.
 - All agents share one GitHub account, which can't approve its own PRs. Reviewers post `gh pr review --comment` that starts `Verdict: approve` or `Verdict: changes-requested`. A `blocker` finding stops the merge. A `cleanup` or `note` doesn't.
-- Worktrees don't get untracked files such as `.env`. The setup is: `if [ -f pnpm-lock.yaml ]; then pnpm install --frozen-lockfile; else npm ci; fi # Use Node 22.23.5. Build verification needs no secrets. T3 automatic setup is unverified. See docs/verification.md.`.
+- Worktrees don't get untracked files such as `.env`. The setup is: `pnpm install --frozen-lockfile # Use Node 22.23.5. Build verification needs no secrets. T3 automatic setup is unverified. See docs/verification.md.`.
 - Dev servers use the port from the handoff (`5200 + NNNN*10 + N`, N = 0 for a single-task item), always with `--host 0.0.0.0`.
 
 ## 5. Ledger
@@ -63,7 +63,7 @@ Only the lead edits it. Everyone else reports status through their return handof
 
 ## 6. Definition of done (implementer)
 
-- [ ] Verification passes: `npm run check && npm run check:docs && node scripts/check-pwa.mjs && npm test` (a swarm shard: its handoff's **Verify with**)
+- [ ] Verification passes: `pnpm run check && pnpm run check:docs && node scripts/check-pwa.mjs && pnpm test` (a swarm shard: its handoff's **Verify with**)
 - [ ] The return handoff records evidence or the gap for each acceptance criterion. Missing pre-merge proof means `partial`, or `blocked` if you can't proceed
 - [ ] A named must-not-break check has its expected failure on the broken base or fixture and its pass on the candidate, or what couldn't be verified
 - [ ] Changed user journeys were exercised on the running preview, with actions and outcomes under **Proof of done**
