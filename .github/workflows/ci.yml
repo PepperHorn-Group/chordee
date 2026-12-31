@@ -18,8 +18,9 @@ jobs:
         with:
           node-version: '22.23.5'
           package-manager-cache: false
-      - run: npm ci
-      - run: npm run check
-      - run: npm run check:docs
+      - run: npm install --global pnpm@10.33.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run check
+      - run: pnpm run check:docs
       - run: node scripts/check-pwa.mjs
-      - run: npm run test --if-present
+      - run: pnpm test

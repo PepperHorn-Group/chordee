@@ -34,9 +34,11 @@ const workbox = worker.match(/\bimportScripts\(["'`]\.\/(workbox-[\w-]+\.js)["'`
 assert.ok(workbox, 'Expected the generated Workbox module reference')
 const workboxSource = await read(workbox)
 
-const pdfChunks = (await readdir(join(dist, '_astro')))
-  .filter((file) => /^PdfExportDialog\.[\w-]+\.js$/.test(file))
+const chunks = await readdir(join(dist, '_astro'))
+const pdfChunks = chunks.filter((file) => /^PdfExportDialog\.[\w-]+\.js$/.test(file))
 assert.equal(pdfChunks.length, 1, 'Expected one on-demand PDF chunk')
+assert.equal(chunks.filter((file) => /^chordl-smplr\.[\w-]+\.js$/.test(file)).length, 1,
+  'Expected one chordl-smplr chunk so the worker can exclude it from precache')
 const precachedUrls = [...worker.matchAll(/\burl:\s*["'`]([^"'`]+)["'`]/g)]
   .map(([, url]) => new URL(url, 'https://chordee.invalid/').pathname)
 const editorModules = [...html.matchAll(/\b(?:component|renderer)-url="([^"]+\.js)"/g)]
