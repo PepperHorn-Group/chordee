@@ -30,7 +30,9 @@
   "ALT_REVIEW_PROVIDER": "codex",
   "ALT_REVIEW_MODEL": "latest:sol",
   "ALT_REVIEW_OPTIONS": "{\"reasoningEffort\":\"high\"}",
-  "REQUIRED_CHECKS": null,
+  "REQUIRED_CHECKS": [
+    "verify"
+  ],
   "SPEC_PROVIDER": "claudeAgent",
   "SPEC_MODEL": "latest:opus",
   "SPEC_OPTIONS": "{\"effort\":\"high\"}",
@@ -52,5 +54,6 @@
   "EXTRA_REVIEW_PROVIDER": "",
   "EXTRA_REVIEW_MODEL": "",
   "EXTRA_REVIEW_OPTIONS": "{}",
-  "SWARM_MAX": 4
+  "SWARM_MAX": 4,
+  "MERGE_DEPLOYS": "yes"
 }
