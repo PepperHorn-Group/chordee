@@ -13,7 +13,7 @@ Next ID: 0040
 
 | K | Title | Status | Waiting on | Autonomy | Owner (provider/model) | Branch | PR | Worktree | T3 task/thread | Spec | Plan | Latest handoff | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 0039 | [quick] Move from npm to pnpm | dispatched | lead: delegate | gated | codex/latest:sol | orch/0039-pnpm | — | — | — | — | — | docs/handoffs/2026-12-31-0039-pnpm--lead-to-codex.md | 2026-12-31 |
+| 0039 | [quick] Move from npm to pnpm | dispatched | child 0039-impl-r1 | gated | codex/latest:sol | orch/0039-pnpm | — | — | — | — | — | docs/handoffs/2026-12-31-0039-pnpm--lead-to-codex.md | 2026-12-31 |
 
 ## Done / closed
 
@@ -128,6 +128,7 @@ Last health scan: 2026-12-08
 
 ## Log
 
+- 2026-12-31 0039 — node:delegated-task:command%3Amcp%3Af4d684c2-3ff8-4048-92ab-c5eefff87141%3Adelegate-task%3A0039-impl-r1, thread thread:delegated-task:command%3Amcp%3Af4d684c2-3ff8-4048-92ab-c5eefff87141%3Adelegate-task%3A0039-impl-r1, gpt-6.2-sol, OpenAI; worktree /home/shaun/.t3/worktrees/chordee/t3-ee4260d3-29613b8ff9c2b1e6, started on t3/0039-pnpm-move
 - 2026-12-12 0035 merged and closed: r1 approved at `38a71d4`, CI green, squashed as `02064fd` on top of 0034. Merged-main verify passed (388 tests). Reviewer reproduced the operator's `C#7/D` collision at global size `lg`/412 px, and 0035 fixes that pair. The remaining collisions at large sizes are folded into S46; S48 logged.
 - 2026-12-12 0034 merged and closed: r2 approved at `61cabfa`, CI green, squashed as `7dff06e`. Merged-main verify passed (385 tests). PR #37 (0035) is still mergeable after it.
 - 2026-12-12 0034 fix returned at `61cabfa`: fits when rows = ceil(n/4); the 16/6/10-bar tests fail on `ac46ce2` and pass on the fix; origin/main merged; 385 tests. Review r2 delegated to claudeAgent/claude-sonnet-5-5 (high).
