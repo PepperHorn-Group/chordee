@@ -116,7 +116,7 @@ Next ID: 0040
 | S49 | risk | With frames on and guitar, selecting an empty slot auditions the inherited chord (behaviour change, not recorded as a decision) | PR #38 r1 review | S | M | review 0036 r1 | new |
 | S50 | improvement | Stale guitar-frame selections never pruned; ship with every save | PR #38 r1 review; src/lib/guitarFrames.ts | S | L | review 0036 r1 | new |
 | S51 | risk | Workbox chordl chunk exclusion relies on a fragile path match | PR #38 r1 review; astro.config.mjs | S | M | review 0036 r1 | new |
-| S52 | Correctness | Offline and install are broken on chordee.app: the service worker never activates. nginx redirects precached `/docs/<article>` URLs to an `http://` address, which the browser blocks as mixed content. Add `absolute_redirect off;` and check a live install. | `nginx.conf:41`; headless Chromium on the live site, 2026-12-31: worker goes `installing` then is dropped, `mixed-content` on `/docs/amiga-business-os/` | S | The installed app and offline editing work again | 0039 review and lead check | new |
+| S52 | Correctness | Offline and install are broken on chordee.app: the service worker never activates. nginx redirects precached `/docs/<article>` URLs to an `http://` address, which the browser blocks as mixed content. Add `absolute_redirect off;` and check a live install. | `nginx.conf:30`; headless Chromium on the live site, 2026-12-31: worker goes `installing` then is dropped, `mixed-content` on `/docs/amiga-business-os/` | S | The installed app and offline editing work again | 0039 review and lead check | new |
 
 Last health scan: 2026-12-08
 
