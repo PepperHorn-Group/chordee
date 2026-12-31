@@ -57,5 +57,7 @@ Use Node 22.23.5.
 ---
 ## Receiver ack
 
+I will migrate the install, build, test, CI and image workflows to pnpm 10.33.0 within the listed files. I will compare the dependency graphs and production images, verify npm-form merge checks, and prove the PWA check catches a lost chunk name. I will return the evidence on a draft PR against main.
+
 ---
 ## Return (implementer → lead; write it in a separate …-codex-to-lead.md)

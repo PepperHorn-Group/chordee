@@ -5,8 +5,8 @@ outside the checkout. This does not change the application dependencies or CI.
 The PDF comparison needs Poppler's `pdfinfo` and `pdftoppm` on PATH.
 
 ```sh
-npm ci
-npm run check:docs
+pnpm install --frozen-lockfile
+pnpm run check:docs
 runner_dir=$(mktemp -d)
 npm install --prefix "$runner_dir" --no-save --package-lock=false playwright@1.64.1
 "$runner_dir/node_modules/.bin/playwright" install chromium

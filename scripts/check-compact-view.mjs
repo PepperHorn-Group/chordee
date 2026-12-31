@@ -1,4 +1,4 @@
-// Build with npm run check:docs for --serve. Run --size against Astro dev.
+// Build with pnpm run check:docs for --serve. Run --size against Astro dev.
 // Set CHORDEE_BROWSER_MODULES as in check-editor-browser.md.
 import assert from "node:assert/strict"
 import { spawn } from "node:child_process"

@@ -1,4 +1,4 @@
-// Run after npm run check:docs. See check-editor-browser.md for the optional runner.
+// Run after pnpm run check:docs. See check-editor-browser.md for the optional runner.
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'

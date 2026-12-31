@@ -1,6 +1,11 @@
+import { createRequire } from 'node:module'
+import { dirname } from 'node:path'
 import { defineConfig } from 'astro/config'
 import react from '@astrojs/react'
 import { AstroPWAIntegration } from '@vite-pwa/astro'
+
+const requireFromChordl = createRequire(import.meta.resolve('@pepperhorn/chordl-react'))
+const chordlSmplrDir = dirname(requireFromChordl.resolve('smplr/package.json')).replaceAll('\\', '/')
 
 export default defineConfig({
   devToolbar: { enabled: false },
@@ -66,7 +71,7 @@ export default defineConfig({
         build: {
           rolldownOptions: {
             output: {
-              chunkFileNames: ({ facadeModuleId }) => facadeModuleId?.includes('/@pepperhorn/chordl-react/node_modules/smplr/')
+              chunkFileNames: ({ facadeModuleId }) => facadeModuleId?.startsWith(`${chordlSmplrDir}/`)
                 ? '_astro/chordl-smplr.[hash].js'
                 : '_astro/[name].[hash].js',
             },
