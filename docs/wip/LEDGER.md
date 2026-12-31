@@ -13,7 +13,7 @@ Next ID: 0040
 
 | K | Title | Status | Waiting on | Autonomy | Owner (provider/model) | Branch | PR | Worktree | T3 task/thread | Spec | Plan | Latest handoff | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 0039 | [quick] Move from npm to pnpm | in-review | review 0039-review-r1-a | gated | codex/latest:sol | orch/0039-pnpm | https://github.com/PepperHorn-Group/chordee/pull/41 | — | — | — | — | docs/handoffs/2026-12-31-0039-pnpm--lead-to-codex.md | 2026-12-31 |
+| 0039 | [quick] Move from npm to pnpm | in-review | lead: run the gate | gated | codex/latest:sol | orch/0039-pnpm | https://github.com/PepperHorn-Group/chordee/pull/41 | — | — | — | — | docs/handoffs/2026-12-31-0039-pnpm--lead-to-codex.md | 2026-12-31 |
 
 ## Done / closed
 
@@ -128,6 +128,7 @@ Last health scan: 2026-12-08
 
 ## Log
 
+- 2026-12-31 0039 — review: round=1 seat=a coverage=full, thread thread:delegated-task:command%3Amcp%3Ab3685b53-ae84-49c1-a2bd-cfa52d9a129d%3Adelegate-task%3A0039-review-r1-a, Anthropic, sha=1b226bdb97e22ddeacd0f485883ac0bcf5eb3036, https://github.com/PepperHorn-Group/chordee/pull/41#pullrequestreview-6570205780
 - 2026-12-31 0039 dispatched→in-review — 1b226bdb97e22ddeacd0f485883ac0bcf5eb3036, local branch orch/0039-pnpm, 0 assumed; standard review node:delegated-task:command%3Amcp%3Ab3685b53-ae84-49c1-a2bd-cfa52d9a129d%3Adelegate-task%3A0039-review-r1-a, thread thread:delegated-task:command%3Amcp%3Ab3685b53-ae84-49c1-a2bd-cfa52d9a129d%3Adelegate-task%3A0039-review-r1-a, claude-sonnet-5-6, Anthropic; worktree /home/shaun/.t3/worktrees/chordee/t3-7e92ea30-6e6f9f6b4fe1dae3, started on t3/0039-review-r1
 - 2026-12-31 0039 — pr: https://github.com/PepperHorn-Group/chordee/pull/41
 - 2026-12-31 0039 — node:delegated-task:command%3Amcp%3Af4d684c2-3ff8-4048-92ab-c5eefff87141%3Adelegate-task%3A0039-impl-r1, thread thread:delegated-task:command%3Amcp%3Af4d684c2-3ff8-4048-92ab-c5eefff87141%3Adelegate-task%3A0039-impl-r1, gpt-6.2-sol, OpenAI; worktree /home/shaun/.t3/worktrees/chordee/t3-ee4260d3-29613b8ff9c2b1e6, started on t3/0039-pnpm-move
